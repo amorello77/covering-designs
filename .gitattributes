@@ -1,0 +1,4 @@
+designs/**/*.txt -text
+*.csv -text
+*.java text eol=lf
+*.md text eol=lf
