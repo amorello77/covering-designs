@@ -2,7 +2,7 @@
 
 **Adam Morello** · Computational combinatorics · December 22, 2026
 
-This collection contains 176 covering designs from four rounds of AI-assisted search. For each parameter set, the [index](designs.csv) lists the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
+This collection contains 275 covering designs and 195 lottery designs from five rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
 
 ## What a design guarantees
 
@@ -10,16 +10,21 @@ Suppose 65 people can attend workshops in groups of 20. Can we arrange for every
 
 Each line in a design file is one block of k distinct numbers between 1 and v. Every subset of t numbers occurs in at least one block. The fourth number in the filename repeats t for compatibility with Wheeling Systems Validator.
 
+## Lottery designs
+
+A lottery design **C(v,k,t,m)** asks for less. Every group of m points must share at least t points with some block, where m is larger than t. In **C(46,10,6,7)**, any seven of the 46 points have at least six in common with one of the 28,785 blocks. These files are in [lottery](lottery), and the fourth number in the filename is m.
+
 ## Selected results
 
-| Parameters (v, k, t) | Round 3 blocks | Round 4 blocks | Removed |
+| Parameters | Covering Repository | Round 5 blocks | Removed |
 |---|---:|---:|---:|
-| (73, 10, 5) | 135,645 | 135,501 | 144 |
-| (68, 9, 5) | 171,887 | 171,766 | 121 |
-| (75, 10, 5) | 151,510 | 151,405 | 105 |
-| (74, 10, 5) | 141,699 | 141,600 | 99 |
+| (46, 10, 6, 7) | 34,329 | 28,785 | 5,544 |
+| (44, 11, 7, 8) | 120,985 | 110,147 | 10,838 |
+| (78, 23, 6) | 10,210 | 9,227 | 983 |
+| (49, 13, 7) | 169,222 | 160,737 | 8,485 |
+| (38, 10, 6) | 30,058 | 28,633 | 1,425 |
 
-Round 4 reduced 21 of 31 targeted designs by a combined 608 blocks. The table compares successive project versions. It makes no claim of current world records, proven optimality or superiority under equal computing budgets.
+The middle column is the size listed on the Covering Repository at 1:22 PM Eastern on December 22, 2026, before these designs were submitted. Round 5 added 99 covering sizes and all 195 lottery sizes, and reduced 22 earlier designs. This collection makes no claim of current world records, proven optimality or superiority under equal computing budgets.
 
 ## How to verify a file
 
@@ -30,10 +35,25 @@ java Audit.java "designs/t6/25,12,06,06=446.txt"
 java Direct.java "designs/t6/25,12,06,06=446.txt"
 ```
 
-The expected count is 177,100. To check every file, run `java -Xmx2g Audit.java designs`. The larger cases can take several minutes. Audit groups subsets by prefix and rejects duplicate blocks. Direct marks subsets by their numerical ranks.
+The expected count is 177,100. To check every covering design, run `java -Xmx2g Audit.java designs`. The larger cases can take several minutes. Audit groups subsets by prefix and rejects duplicate blocks. Direct marks subsets by their numerical ranks.
+
+Lottery designs have their own checker, which marks every m-point group that shares at least t points with a block and rejects duplicate blocks:
+
+```sh
+java -Xmx2g Lottery.java "lottery/t5-m6/61,15,05,06=2595.txt"
+java -Xmx2g Lottery.java lottery
+```
+
+The first command should report 55,525,372 groups. The second checks every lottery file and can take an hour or more. The recorded results are in [coverage.csv](coverage.csv) and [lottery_coverage.csv](lottery_coverage.csv).
 
 ## Methods and credit
 
-Adam Morello directed the experiments. Claude and ChatGPT assisted with construction, optimization, programming and verification. Starting designs were extended or trimmed, then improved by exchanging points, merging compatible blocks and redistributing subsets that would otherwise lose coverage when a block was removed.
+Adam Morello directed the experiments. Claude and ChatGPT assisted with construction, optimization, programming and verification. Starting designs were extended or trimmed, then improved by exchanging points, merging compatible blocks and redistributing subsets that would otherwise lose coverage when a block was removed. Many round 5 searches started from a product of two smaller designs. The lottery search also let some t-subsets go uncovered, as long as every m-point group kept at least one covered t-subset.
 
-See [sources and acknowledgments](SOURCES.md) for the underlying collections and [designs.csv](designs.csv) for individual attributions. For a reproducible citation, include the Git commit, parameter set and checksum.
+The search programs and steps to run them are in [search](search).
+
+See [sources and acknowledgments](SOURCES.md) for the underlying collections. The two indexes give individual attributions. For a reproducible citation, include the Git commit, parameter set and checksum.
+
+## License
+
+You are welcome to use all of this and build on it. The code is under the [MIT license](LICENSE), and the designs and data are under [CC BY 4.0](LICENSE-DESIGNS.md).

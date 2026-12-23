@@ -6,3 +6,6 @@ authors:
   - family-names: Morello
     given-names: Adam
 repository-code: "https://github.com/amorello77/covering-designs"
+license:
+  - CC-BY-4.0
+  - MIT

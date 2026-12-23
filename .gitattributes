@@ -1,4 +1,8 @@
 designs/**/*.txt -text
+lottery/**/*.txt -text
 *.csv -text
 *.java text eol=lf
 *.md text eol=lf
+*.cpp text eol=lf
+*.py text eol=lf
+*.cff text eol=lf
