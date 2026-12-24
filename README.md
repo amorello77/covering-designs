@@ -1,8 +1,8 @@
 # Covering designs
 
-**Adam Morello** · Computational combinatorics · December 22, 2026
+**Adam Morello** · Computational combinatorics · December 24, 2026
 
-This collection contains 275 covering designs and 195 lottery designs from five rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
+This collection contains 275 covering designs and 321 lottery designs from several rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
 
 ## What a design guarantees
 
@@ -19,12 +19,21 @@ A lottery design **C(v,k,t,m)** asks for less. Every group of m points must shar
 | Parameters | Covering Repository | Round 5 blocks | Removed |
 |---|---:|---:|---:|
 | (46, 10, 6, 7) | 34,329 | 28,785 | 5,544 |
-| (44, 11, 7, 8) | 120,985 | 110,147 | 10,838 |
 | (78, 23, 6) | 10,210 | 9,227 | 983 |
 | (49, 13, 7) | 169,222 | 160,737 | 8,485 |
 | (38, 10, 6) | 30,058 | 28,633 | 1,425 |
 
 The middle column is the size listed on the Covering Repository at 1:22 PM Eastern on December 22, 2026, before these designs were submitted. Round 5 added 99 covering sizes and all 195 lottery sizes, and reduced 22 earlier designs. This collection makes no claim of current world records, proven optimality or superiority under equal computing budgets.
+
+Later rounds built many lottery designs from nothing. The middle column is again the size listed on the Covering Repository on December 22, 2026, before they were submitted:
+
+| Parameters | Covering Repository | Round 7 blocks | Removed |
+|---|---:|---:|---:|
+| (38, 11, 8, 9) | 275,163 | 173,964 | 101,199 |
+| (31, 9, 8, 10) | 136,882 | 91,357 | 45,525 |
+| (43, 12, 7, 8) | 46,420 | 35,088 | 11,332 |
+
+Many other round 7 designs are for sizes that had no design listed at all. Gains this large say more about how little those sizes had been searched than about the method, as [what we learned](search/README.md#what-we-learned) explains.
 
 ## How to verify a file
 
@@ -44,11 +53,13 @@ java -Xmx2g Lottery.java "lottery/t5-m6/61,15,05,06=2595.txt"
 java -Xmx2g Lottery.java lottery
 ```
 
-The first command should report 55,525,372 groups. The second checks every lottery file and can take an hour or more. The recorded results are in [coverage.csv](coverage.csv) and [lottery_coverage.csv](lottery_coverage.csv).
+The first command should report 55,525,372 groups. The second checks every lottery file and can take several hours. The recorded results are in [coverage.csv](coverage.csv) and [lottery_coverage.csv](lottery_coverage.csv).
 
 ## Methods and credit
 
 Adam Morello directed the experiments. Claude and ChatGPT assisted with construction, optimization, programming and verification. Starting designs were extended or trimmed, then improved by exchanging points, merging compatible blocks and redistributing subsets that would otherwise lose coverage when a block was removed. Many round 5 searches started from a product of two smaller designs. The lottery search also let some t-subsets go uncovered, as long as every m-point group kept at least one covered t-subset.
+
+Rounds 6 and 7 built lottery designs from nothing. ChatGPT proposed searching for designs that stay the same when the points are rotated, and Claude wrote a faster program for it.
 
 The search programs and steps to run them are in [search](search).
 

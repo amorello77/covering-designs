@@ -74,7 +74,7 @@ Four optional settings follow the output file: the starting temperature (0.35 to
 
 ## Loosen the symmetry
 
-A finished design can often shrink by another 1 to 3% if you restart from it with less symmetry. The symmetry must be part of the old one: drop a multiplier, or add `@d` to rotate by multiples of d only. This continues the example above, with the rotation kept and the multiplication by 2 dropped:
+A finished design can often shrink by another 1 to 3% if you restart from it with less symmetry. Part of that comes from the extra search time: in a controlled test on four designs, less symmetry clearly helped on two. The symmetry must be part of the old one: drop a multiplier, or add `@d` to rotate by multiples of d only. This continues the example above, with the rotation kept and the multiplication by 2 dropped:
 
 ```sh
 ./symmetric_search 32 11 8 9 1,1 40 2 out/looser.txt 0.25 0.00001 0.5 8 out/result.txt
@@ -94,6 +94,7 @@ The last argument is the design to start from. The low temperature (0.2 to 0.4) 
 - Products with fairly even splits, t from 5 to 8 and k from 9 to 16 improve the most. Blocks of 8 points or fewer rarely improve.
 - For lottery designs with t from 6 to 8, products often shrink by 10 to 18% when merged. With t = 4 the gains are tiny.
 - For lottery designs with t from 6 to 8 and 36 points or more, building from nothing with symmetry often beats merging by a wide margin.
-- For ordinary covering designs, symmetry alone came out well behind merging in our three tests.
+- Those wins came mostly from sizes that had barely been searched before. In a later study of 348 searches, full rotations gave about 4% fewer blocks than no symmetry on ordinary covering designs and 1.5 to 2% fewer on lottery designs, with the same program and time.
+- For ordinary covering designs, building from nothing with symmetry came out at least 17% above the best known size in every case we tried.
 
 If you find a smaller design, please publish it. A link back here is welcome.
