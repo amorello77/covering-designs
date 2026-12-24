@@ -2,7 +2,7 @@
 
 **Adam Morello** · Computational combinatorics · December 24, 2026
 
-This collection contains 275 covering designs and 321 lottery designs from several rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
+This collection contains 275 covering designs and 327 lottery designs from several rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
 
 ## What a design guarantees
 
