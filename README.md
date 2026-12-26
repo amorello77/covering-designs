@@ -1,8 +1,8 @@
 # Covering designs
 
-**Adam Morello** · Computational combinatorics · December 24, 2026
+**Adam Morello** · Computational combinatorics · December 26, 2026
 
-This collection contains 275 covering designs and 327 lottery designs from several rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
+This collection contains 350 covering designs and 409 lottery designs from several rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
 
 ## What a design guarantees
 
@@ -21,7 +21,6 @@ A lottery design **C(v,k,t,m)** asks for less. Every group of m points must shar
 | (46, 10, 6, 7) | 34,329 | 28,785 | 5,544 |
 | (78, 23, 6) | 10,210 | 9,227 | 983 |
 | (49, 13, 7) | 169,222 | 160,737 | 8,485 |
-| (38, 10, 6) | 30,058 | 28,633 | 1,425 |
 
 The middle column is the size listed on the Covering Repository at 1:22 PM Eastern on December 22, 2026, before these designs were submitted. Round 5 added 99 covering sizes and all 195 lottery sizes, and reduced 22 earlier designs. This collection makes no claim of current world records, proven optimality or superiority under equal computing budgets.
 
@@ -34,6 +33,18 @@ Later rounds built many lottery designs from nothing. The middle column is again
 | (43, 12, 7, 8) | 46,420 | 35,088 | 11,332 |
 
 Many other round 7 designs are for sizes that had no design listed at all. Gains this large say more about how little those sizes had been searched than about the method, as [what we learned](search/README.md#what-we-learned) explains.
+
+Rounds 10 to 16 went back to covering designs. This table also shows the smallest design we knew of outside the Covering Repository:
+
+| Parameters | Covering Repository | Published elsewhere | Blocks here | Round |
+|---|---:|---:|---:|---:|
+| (48, 24, 8) | 2,808 | 1,494 | 1,272 | 11 |
+| (40, 20, 8) | 3,132 | 2,290 | 1,832 | 11 |
+| (31, 16, 8) | 2,628 | 2,015 | 1,981 | 13 |
+| (24, 12, 8) | 3,542 | | 2,970 | 15 |
+| (32, 14, 8) | 12,535 | | 10,560 | 14 |
+
+The Covering Repository sizes are from December 24 (rounds 11 and 13) and December 26 (rounds 14 and 15), before these designs were submitted. The designs published elsewhere are on [Cairn Commons](https://cairn-commons.com), and the idea behind ours started there. See [sources](SOURCES.md).
 
 ## How to verify a file
 
@@ -59,7 +70,9 @@ The first command should report 55,525,372 groups. The second checks every lotte
 
 Adam Morello directed the experiments. Claude and ChatGPT assisted with construction, optimization, programming and verification. Starting designs were extended or trimmed, then improved by exchanging points, merging compatible blocks and redistributing subsets that would otherwise lose coverage when a block was removed. Many round 5 searches started from a product of two smaller designs. The lottery search also let some t-subsets go uncovered, as long as every m-point group kept at least one covered t-subset.
 
-Rounds 6 and 7 built lottery designs from nothing. ChatGPT proposed searching for designs that stay the same when the points are rotated, and Claude wrote a faster program for it.
+Rounds 6 and 7 built lottery designs from nothing. ChatGPT proposed searching for designs that stay the same when the points are rotated, and Claude wrote a faster program for it. Round 9 deleted blocks from round 7 designs that turned out not to be needed.
+
+Claude and ChatGPT worked on rounds 10 to 16 together. Round 10 joined smaller designs in a new pattern, called a template. Round 11 split the points into equal groups and searched for blocks built from regular pieces of each group, called coset words. Rounds 12 and 13 extended and trimmed the round 11 designs. Rounds 14 to 16 allowed more kinds of pieces.
 
 The search programs and steps to run them are in [search](search).
 

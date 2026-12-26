@@ -114,4 +114,5 @@ def main():
     print(f"C({v},{k},{t}) start: {len(blocks)} blocks written to {sys.argv[5]}")
 
 
-main()
+if __name__ == "__main__":
+    main()

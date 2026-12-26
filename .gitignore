@@ -5,4 +5,8 @@ Thumbs.db
 search/merge_search
 search/lottery_merge_search
 search/symmetric_search
+search/fastprune
+search/coset_words
+theory/three-groups/check_rows
+__pycache__/
 search/out/
