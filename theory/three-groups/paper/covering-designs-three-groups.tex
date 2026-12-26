@@ -71,7 +71,7 @@ $2m-4$ & $(33q^2-864q+1536)/128$ & -- & -- & -- & -- & 636\\
 \end{tabular}
 \end{table}
 
-Our second result is a lower bound inside a restricted class of designs, the \emph{shared-label} designs of Definition~\ref{def:shared}. It says that the construction cannot be shortened without leaving the class, completely so for $j\le2$ (Theorem~\ref{thm:lower}). It is not a lower bound on $C(v,k,t)$, and in some cases smaller designs outside the class are known (Remark~\ref{rem:scope}).
+Theorem~\ref{thm:lower} concerns the \emph{shared-label} designs of Definition~\ref{def:shared}. For every $j$ the construction minimizes the counts of words of forms I and II separately. For $j\le2$ it also minimizes the total number of blocks in that class. This is not a lower bound on $C(v,k,t)$, and in some cases smaller designs outside the class are known (Remark~\ref{rem:scope}).
 
 \subsection*{Earlier work}
 The case $j=-1$ of Theorem~\ref{thm:upper} is due to Castro Puertas \cite{castro}, whose preprint is dated December 15, 2026. The preprint also proves that this case is optimal among all designs whose blocks meet each of the three groups in an affine subspace or the empty set. We found our construction for $j\ge0$ before we knew of it. Our proof turned out to cover $j=-1$ as well, so we include that case, but the result is not ours. We found no general bound for $t\le 2m$ in \cite{castro}.
@@ -79,7 +79,7 @@ The case $j=-1$ of Theorem~\ref{thm:upper} is due to Castro Puertas \cite{castro
 The words themselves come from Cairn Commons \cite{cairn}. In claim C-141, posted on December 12, 2026, the user \texttt{ben} splits $48$ points into three groups of $16$ and uses the $15\cdot8=120$ blocks of the words that have the same normal in all three groups. Together with $19$ blocks for each pair of groups this gives $C(48,24,6)\le177$. Those $120$ blocks are the main part of our construction for $m=4$, $j=2$, and our case $j=m-2$ extends them to all $m$. Claim C-149, by \texttt{gabrielmartinezwp}, combines all three kinds of words used below in a design found for one parameter set, $C(48,24,8)\le1494$. Claims C-151 and C-152 do the same with five and four groups of $8$. What we add is a rule for all $m$ and $j$, with smaller designs, and a proof. We searched the web and the sources cited here for a general statement of Theorem~\ref{thm:upper} with $j\ge0$ and found none. That was not an exhaustive search of the literature.
 
 \subsection*{Use of AI}
-This is AI-assisted work. The constructions and proofs were found by large language models that the author directed, and the text was drafted by one of them. ChatGPT (OpenAI) found the construction for $j=0$ and the unified construction, and the proofs that the type III count is optimal for $j=1$ and $j=2$. Gemini (Google) found an earlier family for $t=2m-1$ on which the unified construction builds, and the main step of the lower bound in Theorem~\ref{thm:lower}. Claude (Anthropic) found the designs of Section~\ref{sec:records} by computer search together with ChatGPT, supplied the case $j=0$ of the type III bound and the extension to $j=-1$, rewrote and checked the proofs, wrote the programs, and drafted this paper. AI systems are not authors, and the author is responsible for the content. At the time of this draft no mathematician outside the project has reviewed the proofs.
+The constructions and proofs in this paper were found by large language models, which also drafted the text. The author directed the research and is responsible for the paper. ChatGPT (OpenAI) found the unified construction, the case $j=0$ of the upper bound, the total block lower bounds for $j=1$ and $j=2$ in the shared-label class, and the construction in Remark~\ref{rem:half}. Gemini (Google) found an earlier family for $t=2m-1$, on which the unified construction builds, and the main step in Theorem~\ref{thm:lower}. Claude (Anthropic) and ChatGPT found the designs in Section~\ref{sec:records} by computer search. Claude supplied the case $j=0$ of the total block lower bound and the extension to $j=-1$, wrote the programs, checked the proofs and drafted the original text. ChatGPT revised the draft. The AI systems are not authors. No mathematician has reviewed the proofs.
 
 \section{Words and normal spaces}\label{sec:words}
 
@@ -112,7 +112,9 @@ Conversely, let $0\le s_i\le m+1$, and for each $i$ with $s_i\ge1$ let $N_i\le V
 The differences of $s_i$ points span a space $D_i$ of dimension at most $s_i-1$, and $N_i=D_i^\perp$. The points of $X$ in group $i$ lie in one coset of $W_i$ exactly when $D_i\le W_i$, that is, when $W_i^\perp\le N_i$. The cosets are chosen independently in the groups, which gives the first part. For the second part, take in group $i$ the point $0$ together with a basis of $N_i^\perp$, which has dimension $s_i-1$.
 \end{proof}
 
-So a list of words is a covering for $t$ as soon as every system of normal spaces that comes from $t$ points is \emph{covered} by a word in the sense of Lemma~\ref{lem:normal}. For $C(48,24,8)$ this replaces $377{,}348{,}994$ eight-subsets by $69{,}375$ systems.
+A system of normal spaces $N_i$ is \emph{covered} by a word if the word uses every group with $s_i\ge1$ and has all its normals there in $N_i$. By Lemma~\ref{lem:normal}, a list of words is a covering for $t$ as soon as every system that comes from $t$ points is covered.
+
+It suffices to test sets that are affinely independent in each group. Given any $t$ points, keep an affine basis of the points in each occupied group. Then add points, in any of the groups, until there are again $t$ points and those in each group are affinely independent. This is possible because $t\le3(m+1)$. A block that contains the new set also contains the original one, since a coset that contains an affine basis contains its affine span. So we may assume $s_i\le m+1$ and $\dim N_i=m+1-s_i$. For $C(48,24,8)$ this replaces $377{,}348{,}994$ eight-subsets by $69{,}375$ systems.
 
 We will use the following dimension counts. Let $t=2m-j$. If the $t$ points use all three groups, then
 \begin{equation}\label{eq:three}
@@ -170,16 +172,16 @@ S=\bigl\{\bigl((h,r),(h,s),(h,r+s)\bigr): h\in\F^{j+1},\ r,s\in\F^d\bigr\}\le V^
 \]
 Then $\dim S=j+1+2d=2m-j-1$. By \eqref{eq:three}, $\dim S+\dim(N_1\times N_2\times N_3)\ge 3m+2$, so $S\cap(N_1\times N_2\times N_3)$ contains a plane $P$. If $P$ contains the triple of a mixed word, that word covers the points. Suppose it does not. Then each of the three nonzero elements of $P$ is of one of two kinds:
 \begin{itemize}
-\item a \emph{zero vector}: $h=0$ and exactly one of $r,s,r+s$ is $0$;
+\item a triple with a zero entry. Here $h=0$ and exactly one of $r$, $s$, $r+s$ is zero.
 \item a \emph{hole}: $h\ne0$ and $s=Ar+w$.
 \end{itemize}
 A hole is determined by $h$ together with any one of its entries $r$, $s$, $r+s$, because $s=Ar+w$, $r+s=(I+A)r+w$, and $A$ and $I+A$ are invertible. The three nonzero elements of $P$ add up to $0$. We go through the possibilities.
 
-\emph{Two zero vectors that vanish in the same group.} Then all of $P$ vanishes in that group, and its entries in the other two groups are equal and run through a plane $L\le K$. The full word with normals $L$ in those two groups covers the points.
+\emph{Two triples have their zero entry in the same group.} Then all of $P$ vanishes in that group, and its entries in the other two groups are equal and run through a plane $L\le K$. The full word with normals $L$ in those two groups covers the points.
 
-\emph{Two zero vectors that vanish in different groups.} The three conditions $r=0$, $s=0$, $r+s=0$ are permuted by permuting the groups, so we may take the vectors with last parts $(0,s,s)$ and $(r,0,r)$, where $r,s\ne0$. Their sum has label $0$ and last parts $(r,s,r+s)$. If $r\ne s$ it is the triple of a mixed word, which we excluded. So $r=s$. Then $(0,r)$ lies in all three spaces $N_i$, and a diagonal word covers the points.
+\emph{Two triples have their zero entries in different groups.} The three conditions $r=0$, $s=0$, $r+s=0$ are permuted by permuting the groups, so we may take the vectors with last parts $(0,s,s)$ and $(r,0,r)$, where $r,s\ne0$. Their sum has label $0$ and last parts $(r,s,r+s)$. If $r\ne s$ it is the triple of a mixed word, which we excluded. So $r=s$. Then $(0,r)$ lies in all three spaces $N_i$, and a diagonal word covers the points.
 
-\emph{One zero vector and two holes.} The two holes differ by the zero vector, so they have the same label and agree in one of $r,s,r+s$. Hence they are equal, a contradiction.
+\emph{One triple has a zero entry and the other two are holes.} The holes differ by that triple, so they have the same label and agree in one entry. Hence they are equal, a contradiction.
 
 \emph{Three holes.} Their $r$-parts add up to $0$, so their $s$-parts add up to $A0+3w=w\ne0$, a contradiction.
 \end{proof}
@@ -302,9 +304,13 @@ Now Lemma~\ref{lem:matching} gives $|A|+|B|\le(7n+E)+(n-1)$, a contradiction. Th
 Theorem~\ref{thm:lower} says nothing about designs outside the class. The Covering Repository lists $C(12,6,4)\le41$ and $C(24,12,5)\le86$ \cite{covrep}, and Cairn Commons claim C-141 gives $C(48,24,6)\le177$ \cite{cairn}. Theorem~\ref{thm:upper} gives $48$, $92$ and $180$. In the last case the design of C-141 has the same words of form I as ours. It saves three blocks by using, for each pair of groups, $19$ blocks that are not products of cosets in place of our $20$. For $j=-1$ and $m=2$ it gives $156$, while the small Witt design has $132$ blocks, as noted in \cite{castro}.
 \end{remark}
 
+\begin{remark}\label{rem:half}
+The number of half words can be reduced if more words of form I are allowed. For $j\ge0$, retain all words of forms I and II from Section~\ref{sec:construction} and add every triple of normals with a common nonzero label. Replace the half words as follows. For each choice of the unused group and the whole group, take one half word for every nonzero normal in $K$ in the remaining group. Sets meeting all three groups remain covered, and a set in one group is covered by making that group whole. For a set meeting two groups, a half word suffices if either normal space meets $K$ outside $0$. Otherwise $\lab$ is injective on both spaces, so by \eqref{eq:two} their images in $\F^{j+1}$ share a nonzero label. A triple with that label covers the set. Thus $2(Q-1)$ half words suffice for each unused group, but the total number of blocks can grow. For $m=5$ and $j=3$ there are $2$ half words instead of $14$ for each unused group, and $980$ blocks instead of $332$.
+\end{remark}
+
 \section{Computer checks}\label{sec:checks}
 
-The proofs above do not depend on a computer. We used programs, included as ancillary files, to look for mistakes in the statements and proofs.
+The proofs above do not depend on a computer. We used programs available in \cite{repo} to look for mistakes in the statements and proofs.
 
 \emph{Upper bound.} For every pair $(m,j)$ with $2\le m\le6$ and $-1\le j\le m-2$, which gives all $20$ values in Table~\ref{tab:values}, we generated the word list and tested every system of normal spaces of Lemma~\ref{lem:normal} with $s_i\le m+1$. None was left uncovered. The largest case, $C(192,96,12)$, has $6{,}455{,}852{,}892$ systems. For $m\le4$, except for $C(48,24,9)$, we also wrote out the blocks and checked every $t$-subset directly.
 
@@ -343,13 +349,13 @@ The Covering Repository listed exactly these ten sizes when we read it on Decemb
 \section{Open questions}
 
 \begin{enumerate}
-\item Is the number of half words in Theorem~\ref{thm:upper} optimal among shared-label designs for $j\ge3$? The first case is $C(96,48,7)$, where the construction has $14$ half words for each unused group.
+\item For $j\ge3$, does Theorem~\ref{thm:upper} minimize the total number of blocks among shared-label designs? The first case is $C(96,48,7)$, for which the construction uses $332$ blocks. Remark~\ref{rem:half} shows that minimizing half words alone is a different problem.
 \item Can a coset-word design without shared labels have fewer blocks than Theorem~\ref{thm:upper} for some $j\ge0$? The smallest cases that our integer programs did not settle are $C(24,12,6)$ and $C(24,12,5)$.
 \item Is there a similar construction for four or more groups, or for cosets over other fields with blocks of a third or a quarter of the points? The sizes in Table~\ref{tab:records} for four and five groups come from search only.
 \end{enumerate}
 
 \subsection*{Data and code}
-The designs, the search programs and a description of the construction are at \cite{repo}, with code under the MIT license and designs under CC BY 4.0. The programs of Section~\ref{sec:checks} accompany this paper as ancillary files.
+The designs, search programs and construction are in \cite{repo}. The code is under the MIT license and the designs are under CC BY 4.0. The checking programs are in the folder \texttt{theory/three-groups/paper/anc} of \cite{repo}.
 
 \subsection*{Acknowledgments}
 The author thanks the contributors to Cairn Commons, the La Jolla Covering Repository and the Covering Repository, whose public designs and tables made this work possible.
@@ -360,7 +366,7 @@ The author thanks the contributors to Cairn Commons, the La Jolla Covering Repos
 Cairn Commons, claims C-141 (\texttt{ben}), C-149, C-151 and C-152 (\texttt{gabrielmartinezwp}), C-189 and C-190, December 2026. \url{https://cairn-commons.com}. Data: \url{https://github.com/DominikVladar/cairn-commons-data}.
 
 \bibitem{castro}
-A. Castro Puertas, \emph{Covering designs with half-size blocks from binary affine spaces}, preprint, Hexagon 2612.02329v1, December 15, 2026. \url{https://hexagonmath.org/abs/2612.02329v1}.
+A. Castro Puertas, \emph{Covering designs with half-size blocks from binary affine spaces}, preprint, Hexagon 2612.02329v1, December 15, 2026. \url{https://hexagonmath.org/2612.02329v1}.
 
 \bibitem{covdes2026}
 113121101, \emph{covering-designs-2026}, GitHub repository, 2026. \url{https://github.com/113121101/covering-designs-2026}.
