@@ -4,6 +4,11 @@
 
 ChatGPT found this construction, building on a structure proposed by Gemini for the case t = 2m-1. Claude checked the proof, tested the designs by computer and wrote this page. Adam Morello directed the work. December 26, 2026.
 
+**Draft paper:** [A family of covering designs with half-size blocks from products of binary cosets](paper/covering-designs-three-groups.pdf) ([LaTeX source](paper/covering-designs-three-groups.tex), [checking programs](paper/anc)). It is a draft, and no mathematician has reviewed it. It adds two things to this page:
+
+- The same construction and proof also cover q = 4 and the case j = -1, which is the December 15 result described below.
+- Among designs of this kind whose words share a label of j+1 bits, the construction uses the fewest mixed, diagonal and full words for every j, and the fewest blocks for j <= 2. Designs of other kinds can be smaller.
+
 ## The result
 
 C(v,k,t) is the smallest number of k-point blocks on v points that together contain every t-point set.
@@ -33,7 +38,7 @@ C(3q, 3q/2, 2m+1) <= 4(q-1)(4q-3) for m >= 2,
 
 and that no design made of such blocks can do better. Our formula gives the same number when j = -1 and a = b = 1, so the recipe here continues that result to smaller t. We learned of the paper on December 26, 2026, after finding ours. We read it up to partway through Appendix D and found nothing about t = 2m or smaller beyond single designs such as C(48,24,8) <= 1,494.
 
-The idea of building designs from cosets in equal groups was published before both, in [Cairn Commons](https://cairn-commons.com) claims [C-141](https://cairn-commons.com/claims/C-141) by ben and [C-149](https://cairn-commons.com/claims/C-149), [C-151](https://cairn-commons.com/claims/C-151) and [C-152](https://cairn-commons.com/claims/C-152) by gabrielmartinezwp. We started from those claims.
+The idea of building designs from cosets in equal groups was published before both, in [Cairn Commons](https://cairn-commons.com) claims [C-141](https://cairn-commons.com/claims/C-141) by ben and [C-149](https://cairn-commons.com/claims/C-149), [C-151](https://cairn-commons.com/claims/C-151) and [C-152](https://cairn-commons.com/claims/C-152) by gabrielmartinezwp. We started from those claims. The 120 blocks that C-141 uses for points in all three groups are the same as ours for q = 16 and j = 2, and C-149 already combines all three kinds of words in one design.
 
 ## Run it
 

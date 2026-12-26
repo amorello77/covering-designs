@@ -6,3 +6,6 @@ lottery/**/*.txt -text
 *.cpp text eol=lf
 *.py text eol=lf
 *.cff text eol=lf
+*.tex text eol=lf
+*.c text eol=lf
+*.pdf binary

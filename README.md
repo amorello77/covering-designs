@@ -49,7 +49,7 @@ The Covering Repository sizes are from December 24 (rounds 11 and 13) and Decemb
 
 ## A recipe for half-size blocks
 
-The C(48,24,8) design has a pattern that continues to larger sizes. [A recipe for three groups](theory/three-groups/README.md) gives the formula, a proof and a program. It continues [a result by Adrián Castro Puertas](https://hexagonmath.org/abs/2612.02329v1) from December 15, 2026 to smaller t. Only AI systems have checked our proof, and we don't know whether the rest is new.
+The C(48,24,8) design has a pattern that continues to larger sizes. [A recipe for three groups](theory/three-groups/README.md) gives the formula, a proof and a program, and there is a [draft paper](theory/three-groups/paper/covering-designs-three-groups.pdf). It continues [a result by Adrián Castro Puertas](https://hexagonmath.org/abs/2612.02329v1) from December 15, 2026 to smaller t. Only AI systems have checked our proof, and we don't know whether the rest is new.
 
 ## How to verify a file
 

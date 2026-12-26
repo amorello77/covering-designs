@@ -10,3 +10,5 @@ search/coset_words
 theory/three-groups/check_rows
 __pycache__/
 search/out/
+theory/three-groups/paper/anc/check_rows
+theory/three-groups/paper/anc/verify_blocks
