@@ -46,6 +46,10 @@ Rounds 10 to 16 went back to covering designs. This table also shows the smalles
 
 The Covering Repository sizes are from December 24 (rounds 11 and 13) and December 26 (rounds 14 and 15), before these designs were submitted. The designs published elsewhere are on [Cairn Commons](https://cairn-commons.com), and the idea behind ours started there. See [sources](SOURCES.md).
 
+## A recipe for half-size blocks
+
+The C(48,24,8) design has a pattern that continues to larger sizes. [A recipe for three groups](theory/three-groups/README.md) gives the formula, a proof and a program. It continues [a result by Adrián Castro Puertas](https://hexagonmath.org/abs/2612.02329v1) from December 15, 2026 to smaller t. Only AI systems have checked our proof, and we don't know whether the rest is new.
+
 ## How to verify a file
 
 Download the repository and open a terminal in its root folder. With JDK 21, run either command below. Each program accepts one file or a directory and reports the number of distinct subsets covered. For a quick test, use the 446-block example.

@@ -110,7 +110,7 @@ java ../Audit.java "24,12,06,06=264.txt"
 
 This finds a 264-block design for 24 points in blocks of 12, where every 6 points share a block. The arguments are the number of groups, n, k, t, seconds, a random seed and the output file. An eighth argument limits the number of blocks in one word. `ROT=1` keeps the word list unchanged when the groups are rotated, which helped a lot for t = 8.
 
-[words](words) has the word list for every round 11 design.
+[words](words) has the word list for every round 11 design. For three groups and blocks of half the points, [a formula](../theory/three-groups/README.md) gives the word list without a search.
 
 ## Delete points from a coset word design
 
