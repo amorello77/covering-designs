@@ -2,7 +2,7 @@
 
 **Adam Morello** · Computational combinatorics · December 26, 2026
 
-This collection contains 350 covering designs and 503 lottery designs from several rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
+This collection contains 369 covering designs and 503 lottery designs from several rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
 
 ## What a design guarantees
 
@@ -34,7 +34,7 @@ Later rounds built many lottery designs from nothing. The middle column is again
 
 Many other round 7 designs are for sizes that had no design listed at all. Gains this large say more about how little those sizes had been searched than about the method, as [what we learned](search/README.md#what-we-learned) explains.
 
-Rounds 10 to 16 went back to covering designs. This table also shows the smallest design we knew of outside the Covering Repository:
+Rounds 10 to 19 went back to covering designs. This table also shows the smallest design we knew of outside the Covering Repository:
 
 | Parameters | Covering Repository | Published elsewhere | Blocks here | Round |
 |---|---:|---:|---:|---:|
@@ -42,9 +42,10 @@ Rounds 10 to 16 went back to covering designs. This table also shows the smalles
 | (40, 20, 8) | 3,132 | 2,290 | 1,832 | 11 |
 | (31, 16, 8) | 2,628 | 2,015 | 1,981 | 13 |
 | (24, 12, 8) | 3,542 | | 2,970 | 15 |
-| (32, 14, 8) | 12,535 | | 10,560 | 14 |
+| (32, 14, 8) | 12,535 | | 10,550 | 18 |
+| (47, 23, 7) | 975 | | 636 | 18 |
 
-The Covering Repository sizes are from December 24 (rounds 11 and 13) and December 26 (rounds 14 and 15), before these designs were submitted. The designs published elsewhere are on [Cairn Commons](https://cairn-commons.com), and the idea behind ours started there. See [sources](SOURCES.md).
+The Covering Repository sizes are from December 24 (rounds 11 and 13) and December 26 (rounds 15 and 18), before we submitted our first design for each size. The designs published elsewhere are on [Cairn Commons](https://cairn-commons.com), and the idea behind ours started there. See [sources](SOURCES.md).
 
 ## A recipe for half-size blocks
 
