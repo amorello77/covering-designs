@@ -4,7 +4,7 @@
 
 ChatGPT found this construction, building on a structure proposed by Gemini for the case t = 2m-1. Claude checked the proof, tested the designs by computer and wrote this page. Adam Morello directed the work. December 26, 2026.
 
-**Draft paper:** [A family of covering designs with half-size blocks from products of binary cosets](paper/covering-designs-three-groups.pdf) ([LaTeX source](paper/covering-designs-three-groups.tex), [checking programs](paper/anc)). It is a draft, and no mathematician has reviewed it. It adds four things to this page:
+**Preprint:** [A family of covering designs with half-size blocks from products of binary cosets](https://hexagonmath.org/2612.08981v1) (Hexagon 2612.08981v1, December 27, 2026). This repository has the same paper as a [PDF](paper/covering-designs-three-groups.pdf), with its [LaTeX source](paper/covering-designs-three-groups.tex) and [checking programs](paper/anc). No mathematician has reviewed it. It adds four things to this page:
 
 - The same construction and proof also cover q = 4 and the case j = -1, which is the December 15 result described below.
 - Among designs of this kind whose words share a label of j+1 bits, the construction uses the fewest mixed, diagonal and full words for every j, and the fewest blocks for j <= 2. Designs of other kinds can be smaller.

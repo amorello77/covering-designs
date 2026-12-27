@@ -9,3 +9,12 @@ repository-code: "https://github.com/amorello77/covering-designs"
 license:
   - CC-BY-4.0
   - MIT
+references:
+  - type: generic
+    title: "A family of covering designs with half-size blocks from products of binary cosets"
+    authors:
+      - family-names: Morello
+        given-names: Adam
+    date-released: 2026-12-27
+    url: "https://hexagonmath.org/2612.08981v1"
+    notes: "Preprint, Hexagon 2612.08981v1. Not reviewed by a mathematician."
