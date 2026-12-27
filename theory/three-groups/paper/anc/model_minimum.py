@@ -2,7 +2,7 @@
 """Smallest coset-word design for C(3q, 3q/2, 2m-j) by integer programming (needs highspy, numpy).
 
 usage: python3 model_minimum.py m j shared|all [seconds]
-shared: words with a shared (j+1)-bit label, as in Theorem 2.   all: every coset word.
+shared: words with a shared (j+1)-bit label, as in Theorem 6.   all: every coset word.
 """
 import sys
 from itertools import combinations, product

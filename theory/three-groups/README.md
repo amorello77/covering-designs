@@ -4,10 +4,12 @@
 
 ChatGPT found this construction, building on a structure proposed by Gemini for the case t = 2m-1. Claude checked the proof, tested the designs by computer and wrote this page. Adam Morello directed the work. December 26, 2026.
 
-**Draft paper:** [A family of covering designs with half-size blocks from products of binary cosets](paper/covering-designs-three-groups.pdf) ([LaTeX source](paper/covering-designs-three-groups.tex), [checking programs](paper/anc)). It is a draft, and no mathematician has reviewed it. It adds two things to this page:
+**Draft paper:** [A family of covering designs with half-size blocks from products of binary cosets](paper/covering-designs-three-groups.pdf) ([LaTeX source](paper/covering-designs-three-groups.tex), [checking programs](paper/anc)). It is a draft, and no mathematician has reviewed it. It adds four things to this page:
 
 - The same construction and proof also cover q = 4 and the case j = -1, which is the December 15 result described below.
 - Among designs of this kind whose words share a label of j+1 bits, the construction uses the fewest mixed, diagonal and full words for every j, and the fewest blocks for j <= 2. Designs of other kinds can be smaller.
+- On 24 points, 92 blocks for t = 5 and 264 blocks for t = 6 are the fewest possible for any design made of these words on three fixed groups, with no condition on labels.
+- The half words can be replaced by any covering of each pair of groups. With 43 blocks for C(32,24,8) from the La Jolla repository this gives [C(96,48,8) <= 921](paper/anc/96_48_8_921.txt) and [C(192,96,8) <= 633](paper/anc/192_96_8_633.txt), below the 924 and 636 of the formula on this page. For large m the formula is never the best possible.
 
 ## The result
 

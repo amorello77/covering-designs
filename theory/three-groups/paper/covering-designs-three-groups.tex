@@ -32,7 +32,7 @@
 \begin{document}
 
 \begin{abstract}
-Let $C(v,k,t)$ be the least number of $k$-subsets of a $v$-set that together contain every $t$-subset. For $q=2^m$ with $m\ge 2$ and every $j$ with $-1\le j\le m-2$ we give an explicit covering that bounds $C(3q,\,3q/2,\,2m-j)$. Its blocks are products of cosets of subspaces in three copies of $\F^m$. For example, $C(3q,3q/2,2m)\le 6(q^2-3q+4)$ and, for $m\ge3$, $C(3q,3q/2,2m-1)\le (5q^2-20q+24)/2$. The case $j=-1$ is a recent theorem of Castro Puertas. For fixed $j$ the size is asymptotically $4+2^{1-j}$ times the counting bound. We also prove that, among designs of this kind whose words carry a shared $(j+1)$-bit label, the construction uses the fewest possible words of its two main types for every $j$, and the fewest possible blocks for $j\le 2$. The construction gives $C(48,24,8)\le 1272$ and $C(48,24,7)\le 492$. The first improves the smallest earlier value we know, $1494$, and the second improves the $534$ blocks listed in the Covering Repository.
+Let $C(v,k,t)$ be the least number of $k$-subsets of a $v$-set that together contain every $t$-subset. For $q=2^m$ with $m\ge 2$ and every $j$ with $-1\le j\le m-2$ we give an explicit covering that bounds $C(3q,\,3q/2,\,2m-j)$. Its blocks are products of cosets of subspaces in three copies of $\F^m$. For example, $C(3q,3q/2,2m)\le 6(q^2-3q+4)$ and, for $m\ge3$, $C(3q,3q/2,2m-1)\le (5q^2-20q+24)/2$. The case $j=-1$ is a recent theorem of Castro Puertas. For fixed $j$ the size is asymptotically $4+2^{1-j}$ times the counting bound. In our \emph{coset-word designs} the blocks come in words, where a word consists of all products of cosets of the same subspaces. Among coset-word designs with a shared $(j+1)$-bit label, the construction uses the fewest possible words of its two main types for every $j$, and the fewest possible blocks for $j\le2$. On $24$ points its $92$ blocks for $t=5$ and $264$ blocks for $t=6$ are the minimum among all coset-word designs on three fixed groups. Smaller coverings of other kinds are known in some cases. The construction gives $C(48,24,8)\le 1272$ and $C(48,24,7)\le 492$. The first improves the smallest earlier value we know, $1494$, and the second improves the $534$ blocks listed in the Covering Repository on December 24, 2026.
 \end{abstract}
 
 \maketitle
@@ -51,27 +51,27 @@ C\bigl(3q,\tfrac{3q}2,2m-j\bigr)\;\le\; 8(Q-1)(q+Q-3)+6T,
 where $T=q$ if $j=0$, and otherwise $T=2^{m-a+1}+2^{m-b+1}-2$ with $a=\lfloor (j+3)/2\rfloor$ and $b=\lceil (j+3)/2\rceil$.
 \end{theorem}
 
-Table~\ref{tab:values} lists closed forms and values. For fixed $j$ and $q\to\infty$ the bound is $(4+2^{1-j})\,2^{-j}q^2+O(q)$. The counting bound is $(1+o(1))\,2^{t}=(1+o(1))\,2^{-j}q^2$, since $t=O(\log q)$. So the construction stays within a factor tending to $4+2^{1-j}$ of the counting bound: $8,6,5,4\tfrac12$ for $j=-1,0,1,2$.
+Table~\ref{tab:values} lists closed forms and values. For fixed $j$ and $q\to\infty$ the bound is $(4+2^{1-j})\,2^{-j}q^2+O(q)$. The counting bound is $(1+o(1))\,2^{t}=(1+o(1))\,2^{-j}q^2$, since $t=O(\log q)$. So the construction stays within a factor tending to $4+2^{1-j}$ of the counting bound: $8,6,5,4\tfrac12$ for $j=-1,0,1,2$. The general upper bound of Erd\H{o}s and Spencer \cite{es} is $1+\ln\binom kt$ times the counting bound. For $C(48,24,8)$ this factor is about $14.5$, while ours is about $2.5$.
 
 \begin{table}[ht]
-\caption{The bound of Theorem~\ref{thm:upper} on $C(3q,3q/2,t)$. A dash marks $j>m-2$.}\label{tab:values}
+\caption{The bound of Theorem~\ref{thm:upper} on $C(3q,3q/2,t)$. A dash marks $j>m-2$. An asterisk marks a value for which a smaller covering is known, including $132$ for $156$ \cite{castro}, $41$ for $48$ and $86$ for $92$ \cite{covrep}, $177$ for $180$ \cite{cairn}, and $921$ for $924$ and $633$ for $636$ (Remark~\ref{rem:pairs}).}\label{tab:values}
 \small
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
 $t$ & Bound & $m=2$ & $m=3$ & $m=4$ & $m=5$ & $m=6$\\
  & & $q=4$ & $q=8$ & $q=16$ & $q=32$ & $q=64$\\
 \midrule
-$2m+1$ & $4(q-1)(4q-3)$ \cite{castro} & 156 & 812 & 3{,}660 & 15{,}500 & 63{,}756\\
-$2m$ & $6(q^2-3q+4)$ & 48 & 264 & 1{,}272 & 5{,}592 & 23{,}448\\
-$2m-1$ & $(5q^2-20q+24)/2$ & -- & 92 & 492 & 2{,}252 & 9{,}612\\
-$2m-2$ & $(9q^2-60q+96)/8$ & -- & -- & 180 & 924 & 4{,}140\\
+$2m+1$ & $4(q-1)(4q-3)$ \cite{castro} & 156\rlap{$^*$} & 812 & 3{,}660 & 15{,}500 & 63{,}756\\
+$2m$ & $6(q^2-3q+4)$ & 48\rlap{$^*$} & 264 & 1{,}272 & 5{,}592 & 23{,}448\\
+$2m-1$ & $(5q^2-20q+24)/2$ & -- & 92\rlap{$^*$} & 492 & 2{,}252 & 9{,}612\\
+$2m-2$ & $(9q^2-60q+96)/8$ & -- & -- & 180\rlap{$^*$} & 924\rlap{$^*$} & 4{,}140\\
 $2m-3$ & $(17q^2-224q+384)/32$ & -- & -- & -- & 332 & 1{,}740\\
-$2m-4$ & $(33q^2-864q+1536)/128$ & -- & -- & -- & -- & 636\\
+$2m-4$ & $(33q^2-864q+1536)/128$ & -- & -- & -- & -- & 636\rlap{$^*$}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Theorem~\ref{thm:lower} concerns the \emph{shared-label} designs of Definition~\ref{def:shared}. For every $j$ the construction minimizes the counts of words of forms I and II separately. For $j\le2$ it also minimizes the total number of blocks in that class. This is not a lower bound on $C(v,k,t)$, and in some cases smaller designs outside the class are known (Remark~\ref{rem:scope}).
+Theorem~\ref{thm:lower} concerns the \emph{shared-label} designs of Definition~\ref{def:shared}. For every $j$ the construction minimizes the counts of words of forms I and II separately. For $j\le2$ it also minimizes the total number of blocks in that class. This is not a lower bound on $C(v,k,t)$, and in some cases smaller designs outside the class are known (Remark~\ref{rem:scope}). Theorem~\ref{thm:24} shows that for $24$ points and $t=5,6$ the construction is optimal among all coset-word designs, without any condition on labels. Remark~\ref{rem:pairs} replaces one part of the construction by arbitrary coverings of two groups. This gives fewer blocks for some parameters, and for every fixed $j$ once $m$ is large.
 
 \subsection*{Earlier work}
 The case $j=-1$ of Theorem~\ref{thm:upper} is due to Castro Puertas \cite{castro}, whose preprint is dated December 15, 2026. The preprint also proves that this case is optimal among all designs whose blocks meet each of the three groups in an affine subspace or the empty set. We found our construction for $j\ge0$ before we knew of it. Our proof turned out to cover $j=-1$ as well, so we include that case, but the result is not ours. We found no general bound for $t\le 2m$ in \cite{castro}.
@@ -79,14 +79,14 @@ The case $j=-1$ of Theorem~\ref{thm:upper} is due to Castro Puertas \cite{castro
 The words themselves come from Cairn Commons \cite{cairn}. In claim C-141, posted on December 12, 2026, the user \texttt{ben} splits $48$ points into three groups of $16$ and uses the $15\cdot8=120$ blocks of the words that have the same normal in all three groups. Together with $19$ blocks for each pair of groups this gives $C(48,24,6)\le177$. Those $120$ blocks are the main part of our construction for $m=4$, $j=2$, and our case $j=m-2$ extends them to all $m$. Claim C-149, by \texttt{gabrielmartinezwp}, combines all three kinds of words used below in a design found for one parameter set, $C(48,24,8)\le1494$. Claims C-151 and C-152 do the same with five and four groups of $8$. What we add is a rule for all $m$ and $j$, with smaller designs, and a proof. We searched the web and the sources cited here for a general statement of Theorem~\ref{thm:upper} with $j\ge0$ and found none. That was not an exhaustive search of the literature.
 
 \subsection*{Use of AI}
-The constructions and proofs in this paper were found by large language models, which also drafted the text. The author directed the research and is responsible for the paper. ChatGPT (OpenAI) found the unified construction, the case $j=0$ of the upper bound, the total block lower bounds for $j=1$ and $j=2$ in the shared-label class, and the construction in Remark~\ref{rem:half}. Gemini (Google) found an earlier family for $t=2m-1$, on which the unified construction builds, and the main step in Theorem~\ref{thm:lower}. Claude (Anthropic) and ChatGPT found the designs in Section~\ref{sec:records} by computer search. Claude supplied the case $j=0$ of the total block lower bound and the extension to $j=-1$, wrote the programs, checked the proofs and drafted the original text. ChatGPT revised the draft. The AI systems are not authors. No mathematician has reviewed the proofs.
+The constructions and proofs in this paper were found by large language models, which also drafted the text. The author directed the research and is responsible for the paper. ChatGPT (OpenAI) found the unified construction, the case $j=0$ of the upper bound, the total block lower bounds for $j=1$ and $j=2$ in the shared-label class, the construction in Remark~\ref{rem:half}, and the proof of Theorem~\ref{thm:24}. Gemini (Google) found an earlier family for $t=2m-1$, on which the unified construction builds, and the main step in Theorem~\ref{thm:lower}. Claude (Anthropic) and ChatGPT found the designs in Section~\ref{sec:records} by computer search. Claude supplied the case $j=0$ of the total block lower bound and the extension to $j=-1$, found the replacement in Remark~\ref{rem:pairs}, wrote most of the programs, checked the proofs and drafted the original text. ChatGPT wrote the other programs and revised the draft, and Gemini reviewed it. The AI systems are not authors. No mathematician has reviewed the proofs.
 
 \section{Words and normal spaces}\label{sec:words}
 
 Let $V=\F^m$ with the usual dot product, and let $q=2^m$. The points are three disjoint copies of $V$, called \emph{groups} $1,2,3$. For a subspace $W\le V$, the elements of $W^\perp$ are its \emph{normals}.
 
 \begin{definition}
-A \emph{word} assigns to each group either a subspace $W_i\le V$ or the symbol $\varnothing$ (the group is \emph{unused}). Its \emph{blocks} are all unions that take one coset of $W_i$ from each used group $i$. So it has $\prod q/|W_i|$ blocks, the product being over the used groups, and each has $\sum|W_i|$ points. A \emph{coset-word design} is the set of all blocks of a list of words.
+A \emph{word} assigns to each group either a subspace $W_i\le V$ or the symbol $\varnothing$ (the group is \emph{unused}). Its \emph{blocks} are all unions that take one coset of $W_i$ from each used group $i$. So it has $\prod q/|W_i|$ blocks, the product being over the used groups, and each has $\sum|W_i|$ points. A \emph{coset-word design} is the set of all blocks of a list of words. We discard repeated words. A block identifies its unused groups, and it determines each used subspace by the differences of its points in that group. So distinct words have no block in common.
 \end{definition}
 
 We describe a word by its normals. A used group with $W_i=V$ is called \emph{whole}, and has no nonzero normals.
@@ -114,7 +114,7 @@ The differences of $s_i$ points span a space $D_i$ of dimension at most $s_i-1$,
 
 A system of normal spaces $N_i$ is \emph{covered} by a word if the word uses every group with $s_i\ge1$ and has all its normals there in $N_i$. By Lemma~\ref{lem:normal}, a list of words is a covering for $t$ as soon as every system that comes from $t$ points is covered.
 
-It suffices to test sets that are affinely independent in each group. Given any $t$ points, keep an affine basis of the points in each occupied group. Then add points, in any of the groups, until there are again $t$ points and those in each group are affinely independent. This is possible because $t\le3(m+1)$. A block that contains the new set also contains the original one, since a coset that contains an affine basis contains its affine span. So we may assume $s_i\le m+1$ and $\dim N_i=m+1-s_i$. For $C(48,24,8)$ this replaces $377{,}348{,}994$ eight-subsets by $69{,}375$ systems.
+It suffices to test sets that are affinely independent in each group. Given any $t$ points, keep an affine basis of the points in each occupied group. Then add points, in any of the groups, including empty ones, until there are again $t$ points and those in each group are affinely independent. This is possible because $t\le3(m+1)$ and every affinely independent subset of $\F^m$ extends to an affine basis with $m+1$ points. A block that contains the new set also contains the original one, since a coset that contains an affine basis contains its affine span. So we may assume that $s_i\le m+1$ for all $i$, and that $\dim N_i=m+1-s_i$ in each occupied group. For $C(48,24,8)$ this replaces $377{,}348{,}994$ eight-subsets by $69{,}375$ systems.
 
 We will use the following dimension counts. Let $t=2m-j$. If the $t$ points use all three groups, then
 \begin{equation}\label{eq:three}
@@ -127,7 +127,7 @@ If they use exactly two groups, say $1$ and $2$, then
 
 \section{The construction}\label{sec:construction}
 
-Let $d=m-j-1\ge1$, so $Q=2^d$. Write $V=\F^{j+1}\times\F^d$ and write normals as $(h,r)$. We call $h$ the \emph{label} of the normal, and put $K=\{(0,r):r\in\F^d\}$, the space of normals with label $0$. If $d\ge2$, fix a nonzero $w\in\F^d$ and a linear map $A$ on $\F^d$ such that $A$ and $I+A$ are both invertible. Multiplication by an element of the field with $2^d$ elements other than $0$ and $1$ is such a map.
+Let $d=m-j-1\ge1$, so $Q=2^d$. Write $V=\F^{j+1}\times\F^d$ and write normals as $(h,r)$. We call $h$ the \emph{label} of the normal, and put $K=\{(0,r):r\in\F^d\}$, the space of normals with label $0$. When $j=-1$ the label space is trivial, so $K=V$ and every normal has label $0$. If $d\ge2$, fix a nonzero $w\in\F^d$ and a linear map $A$ on $\F^d$ such that $A$ and $I+A$ are both invertible. Multiplication by an element of the field with $2^d$ elements other than $0$ and $1$ is such a map.
 
 \subsection*{The words for $d\ge2$}
 \begin{itemize}
@@ -155,12 +155,12 @@ For $d=1$ there are $q-1=(q-1)(Q-1)$ triples. There are $(Q-1)(Q-2)/6$ planes in
 \emph{Covering.} Take $t=2m-j$ points and their normal spaces $N_i$.
 
 \smallskip
-\emph{Case 1: the points lie in one group.} A half word in which that group is whole covers them.
+\emph{Case 1: the points lie in one group.} A half word in which that group is whole covers them. Such a half word exists. For $j=0$ there are $q/2$ normals with label $1$. For $j\ne0$ we have $a\le b\le\lceil(m+1)/2\rceil\le m$, so both chosen subspaces have dimension at least $1$.
 
 \smallskip
 \emph{Case 2: the points use exactly two groups}, say $1$ and $2$. Suppose first that $j\neq0$. Let $a',b'$ be the numbers $a,b$ in the order used for these two groups. If $\dim N_1\le a'-1$ and $\dim N_2\le b'-1$, then $\dim N_1+\dim N_2\le a+b-2=j+1$, against \eqref{eq:two}. So one of the two spaces, say $N_1$, has dimension at least $a'$ and meets the chosen subspace of codimension $a'-1$ in a nonzero vector. The half word with that normal covers the points.
 
-Now let $j=0$, so $\dim N_1+\dim N_2\ge2$. If $N_1$ or $N_2$ contains a normal with label $1$, a half word covers the points. Otherwise $N_1,N_2\le K$. If one of them has dimension at least $2$, then $d\ge2$, that space contains a plane $L\le K$, and the full word that has normals $L$ in that group and is whole in the other covers the points. If both have dimension $1$, let $(0,x)$ and $(0,y)$ be their nonzero elements. If $x\ne y$, then $d\ge2$ and the mixed word $((0,x),(0,y),(0,x+y))$ covers the points. If $x=y$, the word $((0,x),(0,x),(0,x))$ does.
+Now let $j=0$, so $\dim N_1+\dim N_2\ge2$. If $N_1$ or $N_2$ contains a normal with label $1$, a half word covers the points. Otherwise $N_1,N_2\le K$. If one of them has dimension at least $2$, then $d=\dim K\ge2$, that space contains a plane $L\le K$, and the full word that has normals $L$ in that group and is whole in the other covers the points. If both have dimension $1$, let $(0,x)$ and $(0,y)$ be their nonzero elements. If $x\ne y$, then $d\ge2$ and the mixed word $((0,x),(0,y),(0,x+y))$ covers the points. If $x=y$, the word $((0,x),(0,x),(0,x))$ does.
 
 \smallskip
 \emph{Case 3: the points use all three groups and $d=1$.} Then $j=m-2$, and the dimensions in \eqref{eq:three} add up to at least $2m+1$. Three subspaces of $V$ whose dimensions add up to more than $2m$ share a nonzero vector $x$, and $(x,x,x)$ covers the points.
@@ -188,7 +188,7 @@ A hole is determined by $h$ together with any one of its entries $r$, $s$, $r+s$
 
 \section{A lower bound for shared-label designs}\label{sec:lower}
 
-All designs in this section are coset-word designs with block size $3q/2$ that cover all $t$-subsets for $t=2m-j$, where $-1\le j\le m-2$. We keep the notation $V=\F^{j+1}\times\F^{d}$, $d=m-j-1$, $Q=2^d$, and write $\lab(h,r)=h$ for the label. So $K=\ker\lab$ has $Q$ elements.
+For Theorem~\ref{thm:lower} and its proof we consider coset-word designs with block size $3q/2$ that cover all $t$-subsets for $t=2m-j$, where $-1\le j\le m-2$. We keep the notation $V=\F^{j+1}\times\F^{d}$, $d=m-j-1$, $Q=2^d$, and write $\lab(h,r)=h$ for the label. So $K=\ker\lab$ has $Q$ elements.
 
 \begin{definition}\label{def:shared}
 A coset-word design is a \emph{shared-label design} if, after a linear change of coordinates in each group, the three normals of every word of form I have the same label, and both planes of every word of form II lie in $K$. The half words are arbitrary.
@@ -200,7 +200,7 @@ The construction of Section~\ref{sec:construction} is a shared-label design. For
 Every shared-label design for $t=2m-j$ has at least $(q-1)(Q-1)$ words of form \textup{I} and at least $(Q-1)(Q-2)/2$ words of form \textup{II}. If $j\le2$, it has at least as many blocks as the design of Theorem~\ref{thm:upper}.
 \end{theorem}
 
-For $j=-1$ the second statement is contained in the optimality theorem of Castro Puertas \cite{castro}. The proof takes the rest of this section. By Lemma~\ref{lem:normal}, the design must cover every system of normal spaces whose dimensions $m+1-s_i$ come from numbers $s_i\le m+1$ with $\sum s_i=t$.
+For $j=-1$ the second statement is contained in the optimality theorem of Castro Puertas \cite{castro}. By Lemma~\ref{lem:normal}, the design must cover every system of normal spaces whose dimensions in the occupied groups are $m+1-s_i$, for numbers $0\le s_i\le m+1$ with $\sum s_i=t$.
 
 \subsection*{Words of form II}
 There is nothing to prove for $d=1$, so let $d\ge2$. Let $L$ be a plane in $K$. Choose $N_2=L\oplus M$ with $M$ a complement of $K$ in $V$. Then $\dim N_2=j+3$ and $N_2\cap K=L$. Consider the system $N_1=0$, $N_2$, $N_3=V$, which belongs to $(s_1,s_2,s_3)=(m+1,m-j-2,1)$. Since $N_1=0$ and all groups are used by the points, only a word of form II that is whole in group $1$ can cover it, and its plane in group $2$ lies in $N_2\cap K=L$. So each of the $(Q-1)(Q-2)/6$ planes $L\le K$ needs its own word that is whole in group $1$. The same holds for groups $2$ and $3$.
@@ -273,7 +273,7 @@ Let $P$ be a plane in $A$ that is not contained in $K$, and let $y\in B$. By Lem
 
 \emph{Claim: every $x\in A\setminus K$ lies in a plane of rank $2$ in $A$.} If $|B|\le n$, then $|A|>3n$. At most $2n-1$ elements of $A$ have label $0$ or $\lab(x)$, so more than $n$ have one of the other two labels. The normals with these two labels form $n$ pairs $\{z,z+x\}$, so one pair lies in $A$, and $\{0,x,z,z+x\}$ has rank $2$. Now let $|B|>n$. If no plane in $A$ had rank $2$, then every $x\in A\setminus K$ would lie in a plane of rank $1$ in $A$, and the labels of $B$ would be confined to $\{0,\lab(x)\}$. Since $|A|>2n$, at least two nonzero labels occur in $A$, so $B\subseteq K$ and $|B|\le n-1$, a contradiction. So $A$ contains a plane of rank $2$, and $B\cap K=\varnothing$. As $|B|>n$, at least two nonzero labels occur in $B$, so $A$ contains no plane of rank $1$. This proves the claim.
 
-By the claim, $B\cap K=\varnothing$. If $x\in A\setminus K$, $y\in B$ and $\lab(x)=\lab(y)$, a plane of rank $2$ in $A$ through $x$ shows that $y$ is a partner of $x$. So no missing pair lies in $A\times B$, and Lemma~\ref{lem:matching} gives $|A|+|B|\le(3n+E)+(n-1)$, a contradiction.
+By the claim, $B\cap K=\varnothing$. If $x\in A\setminus K$, $y\in B$ and $\lab(x)=\lab(y)$, a plane of rank $2$ in $A$ through $x$ shows that $y$ is a partner of $x$. So no missing pair lies in $A\times B$, and Lemma~\ref{lem:matching} gives $|A|+|B|=|A\setminus K|+|B\setminus K|+|A\cap K|\le(3n+E)+(n-1)$, a contradiction.
 
 \subsection*{The case $j=2$}
 Let $n=Q=q/8$. Then $T=6n-2$, and \eqref{eq:AB} reads $|A|+|B|\le10n+E$. There are seven nonzero labels, the nonzero vectors of $\F^3$. Suppose $|A|+|B|>10n+E$. Then $|A|>5n$. We use Lemma~\ref{lem:covering} in two ways.
@@ -288,17 +288,17 @@ $(*)$ If $R\subseteq V\nz$ and $|R|>6n$, then every $x\in R\setminus K$ lies in 
 \end{quote}
 By Lemma~\ref{lem:density} with $c=2n$, the set $R\cap(R+x)$ has more than $4n$ elements. It is a union of cosets of $\gen x$ and contains neither $0$ nor $x$, so its image $R'$ in $V/\gen x$ has more than $2n=\frac12|V/\gen x|$ elements, all nonzero. The normals with label $0$ or $\lab(x)$ form a space of $2n$ elements that contains $x$, so their image has $n$ elements. So some $z\in R'$ comes from normals with other labels. By Lemma~\ref{lem:density}, $z$ lies in a plane whose nonzero elements are in $R'$. Its preimage in $V$ is the space we want. This proves $(*)$.
 
-If a space $U$ of rank $2$ as in (a) exists, the labels of $B$ lie in the plane $\lab(U)$. If two such spaces had different planes $\lab(U)$, the labels of $B$ would lie in a set $\{0,\ell\}$, so $|B|\le2n-1$ and $|A|>8n$, which is impossible. Suppose there is exactly one such plane $\Lambda$. Since $|A|>4n$, some $x\in A$ has $\lab(x)\notin\Lambda$. The space that $(*)$ gives for this $x$ then has rank $3$, so the labels of its nonzero elements are the seven nonzero labels, once each, and $B\cap K=\varnothing$ by (a). So $|B|\le3n$, hence $|A|>7n$ and $|A\setminus K|>6n$. Now apply $(*)$ to $R=A\setminus K$. The spaces it gives meet $K$ only in $0$, so they have rank $3$. Thus in every case, whether or not a space of rank $2$ exists, each $x\in A\setminus K$ lies in a $3$-dimensional space of rank $3$ in $A$. By (a), $B\cap K=\varnothing$, and every $y\in B$ with $\lab(y)=\lab(x)$ is a partner of $x$. So no missing pair lies in $A\times B$, and Lemma~\ref{lem:matching} gives $|A|+|B|\le(7n+E)+(n-1)$, a contradiction.
+If a space $U$ of rank $2$ as in (a) exists, the labels of $B$ lie in the plane $\lab(U)$. If two such spaces had different planes $\lab(U)$, the labels of $B$ would lie in a set $\{0,\ell\}$, so $|B|\le2n-1$ and $|A|>8n$, which is impossible because $|A|\le q-1=8n-1$. Suppose there is exactly one such plane $\Lambda$. Since $|A|>4n$, some $x\in A$ has $\lab(x)\notin\Lambda$. The space that $(*)$ gives for this $x$ then has rank $3$, so the labels of its nonzero elements are the seven nonzero labels, once each, and $B\cap K=\varnothing$ by (a). So $|B|\le3n$, hence $|A|>7n$ and $|A\setminus K|>6n$. Now apply $(*)$ to $R=A\setminus K$. The spaces it gives meet $K$ only in $0$, so they have rank $3$. Thus in every case, whether or not a space of rank $2$ exists, each $x\in A\setminus K$ lies in a $3$-dimensional space of rank $3$ in $A$. By (a), $B\cap K=\varnothing$, and every $y\in B$ with $\lab(y)=\lab(x)$ is a partner of $x$. So no missing pair lies in $A\times B$, and Lemma~\ref{lem:matching} gives $|A|+|B|=|A\setminus K|+|B\setminus K|+|A\cap K|\le(7n+E)+(n-1)$, a contradiction.
 
 \emph{Case $|A|\le6n$.} Then $|B|>4n=q/2$, and $|A\setminus K|\ge|A|-(n-1)>4n$. By Lemma~\ref{lem:density}, every element of $A\setminus K$ lies in a plane whose nonzero elements are in $A\setminus K$. Such a plane has rank $2$. At least five nonzero labels occur in $A\setminus K$, so these planes have at least two different images under $\lab$. By (b), if a plane $R$ of rank $1$ in $B$ has $\lab(R)=\{0,\ell\}$, then $\ell$ lies in the image of every plane of rank $2$ in $A$. So the same label $\ell=\ell_0$ belongs to all planes of rank $1$ in $B$, if there are any. By Lemma~\ref{lem:density} again, every element of $B$ lies in a plane in $B$.
 
-\emph{Step 1: $A\cap K=\varnothing$.} Suppose $x\in A\cap K$. By Lemma~\ref{lem:density} with $c=n$, the set $A\cap(A+x)$ has more than $2n$ elements, so at least two nonzero labels $\ell_1\ne\ell_2$ occur in it. This gives planes $\{0,x,z,z+x\}$ of rank $1$ in $A$ with nonzero label $\ell_1$, and with $\ell_2$. By (b), every plane of rank $2$ in $B$ has the image $\gen{\ell_1,\ell_2}$. So every element of $B\setminus K$ has its label in $\gen{\ell_1,\ell_2}\cup\{\ell_0\}$, which contains at most four nonzero labels. Let $\kappa=|B\cap K|$. If $\ell\ne0$ is not $\ell_0$ and $B$ contains some $y$ with label $\ell$, then no element of $y+(B\cap K)$ is in $B$, since otherwise $B$ would contain a plane of rank $1$ with label $\ell$. So $B$ has at most $n-\kappa$ elements with label $\ell$. Altogether $|B|\le\kappa+n+3(n-\kappa)\le4n$, a contradiction.
+\emph{Step 1: $A\cap K=\varnothing$.} Suppose $x\in A\cap K$. By Lemma~\ref{lem:density} with $c=n$, the set $A\cap(A+x)$ has more than $2n$ elements. At most $n-2$ of them lie in $K$, because $0$ and $x$ are excluded. So more than $n$ lie outside $K$, and at least two nonzero labels $\ell_1\ne\ell_2$ occur among them. This gives planes $\{0,x,z,z+x\}$ of rank $1$ in $A$ with nonzero label $\ell_1$, and with $\ell_2$. By (b), every plane of rank $2$ in $B$ has the image $\gen{\ell_1,\ell_2}$. So every element of $B\setminus K$ has its label in $\gen{\ell_1,\ell_2}\cup\{\ell_0\}$, which contains at most four nonzero labels. Let $\kappa=|B\cap K|$. If $\ell\ne0$ is not $\ell_0$ and $B$ contains some $y$ with label $\ell$, then no element of $y+(B\cap K)$ is in $B$, since otherwise $B$ would contain a plane of rank $1$ with label $\ell$. So $B$ has at most $n-\kappa$ elements with label $\ell$. Altogether $|B|\le\kappa+n+3(n-\kappa)\le4n$, a contradiction.
 
-\emph{Step 2: every element of $B\setminus K$ lies in a plane of rank $2$ in $B$.} Let $x\in A$. As before, $A\cap(A+x)$ has more than $2n$ elements. By Step 1, none of them has label $0$ or $\lab(x)$. The other labels are divided into pairs by the three planes of $\F^3$ that contain $\lab(x)$, and each pair accounts for at most $2n$ normals. So $x$ lies in planes of rank $2$ in $A$ with at least two different images, and these images meet only in $\{0,\lab(x)\}$. If $B$ contained a plane of rank $1$, we would get $\ell_0=\lab(x)$ for every $x\in A$, which is impossible as $|A|>n$. So all planes in $B$ that are not contained in $K$ have rank $2$.
+\emph{Step 2: every element of $B\setminus K$ lies in a plane of rank $2$ in $B$.} Let $x\in A$. As before, $A\cap(A+x)$ has more than $2n$ elements. By Step 1, none of them has label $0$ or $\lab(x)$. Indeed, if $z$ is one of them and $\lab(z)=\lab(x)$, then $z+x$ lies in $A\cap K$. The other labels are divided into pairs by the three planes of $\F^3$ that contain $\lab(x)$, and each pair accounts for at most $2n$ normals. So $x$ lies in planes of rank $2$ in $A$ with at least two different images, and these images meet only in $\{0,\lab(x)\}$. If $B$ contained a plane of rank $1$, we would get $\ell_0=\lab(x)$ for every $x\in A$, which is impossible as $|A|>n$. So all planes in $B$ that are not contained in $K$ have rank $2$.
 
 \emph{Step 3: no missing pair lies in $A\times B$.} Let $x\in A$ and $y\in B\setminus K$ have the same label $\ell$. Let $R$ be a plane of rank $2$ in $B$ through $y$. By Step 2, $x$ lies in a plane $P$ of rank $2$ in $A$ with $\lab(P)\ne\lab(R)$. Then $\lab(P)\cap\lab(R)=\{0,\ell\}$, and $x$ and $y$ are the only elements of $P$ and $R$ with label $\ell$. By (b), $y$ is a partner of $x$.
 
-Now Lemma~\ref{lem:matching} gives $|A|+|B|\le(7n+E)+(n-1)$, a contradiction. This completes the proof of Theorem~\ref{thm:lower}.\qed
+Now Lemma~\ref{lem:matching} gives $|A|+|B|=|A\setminus K|+|B\setminus K|+|B\cap K|\le(7n+E)+(n-1)$, a contradiction. This completes the proof of Theorem~\ref{thm:lower}.\qed
 
 \begin{remark}\label{rem:scope}
 Theorem~\ref{thm:lower} says nothing about designs outside the class. The Covering Repository lists $C(12,6,4)\le41$ and $C(24,12,5)\le86$ \cite{covrep}, and Cairn Commons claim C-141 gives $C(48,24,6)\le177$ \cite{cairn}. Theorem~\ref{thm:upper} gives $48$, $92$ and $180$. In the last case the design of C-141 has the same words of form I as ours. It saves three blocks by using, for each pair of groups, $19$ blocks that are not products of cosets in place of our $20$. For $j=-1$ and $m=2$ it gives $156$, while the small Witt design has $132$ blocks, as noted in \cite{castro}.
@@ -308,13 +308,166 @@ Theorem~\ref{thm:lower} says nothing about designs outside the class. The Coveri
 The number of half words can be reduced if more words of form I are allowed. For $j\ge0$, retain all words of forms I and II from Section~\ref{sec:construction} and add every triple of normals with a common nonzero label. Replace the half words as follows. For each choice of the unused group and the whole group, take one half word for every nonzero normal in $K$ in the remaining group. Sets meeting all three groups remain covered, and a set in one group is covered by making that group whole. For a set meeting two groups, a half word suffices if either normal space meets $K$ outside $0$. Otherwise $\lab$ is injective on both spaces, so by \eqref{eq:two} their images in $\F^{j+1}$ share a nonzero label. A triple with that label covers the set. Thus $2(Q-1)$ half words suffice for each unused group, but the total number of blocks can grow. For $m=5$ and $j=3$ there are $2$ half words instead of $14$ for each unused group, and $980$ blocks instead of $332$.
 \end{remark}
 
+\begin{remark}\label{rem:pairs}
+Put $t=2m-j$. Cases 3 and 4 in the proof of Theorem~\ref{thm:upper} use only words of forms I and II. So for each pair of groups we may replace the half words by any family of blocks of size $3q/2$ that covers all $t$-subsets of its $2q$ points. These coverings also take care of sets that meet only one group. Hence, in the whole range of Theorem~\ref{thm:upper},
+\[
+C(3q,3q/2,t)\;\le\;8(Q-1)(q+Q-3)+3\,C(2q,3q/2,t).
+\]
+Claim C-141 \cite{cairn} does this for $m=4$, $j=2$ with $19$ blocks for each pair. For $j\ne0$ the $T$ half words for a pair already cover it with $2T$ blocks, by Cases 1 and 2, so the new bound is never worse. The resulting covering need not be a coset-word design. For $j=0$ one can take the better of the two bounds.
+
+The La Jolla Covering Repository \cite{ljcr} has $43$ blocks for $C(32,24,8)$. Replace every point by two or four copies. Any eight points project to at most eight points, which lie in one of the $43$ blocks. So $C(96,48,8)\le792+3\cdot43=921$ and $C(192,96,8)\le504+3\cdot43=633$. The $43$ blocks and both coverings are in \cite{repo}.
+
+For fixed $j$, let $N=\binom{2q}{t}$ and $p=\binom{3q/2}{t}/N$. For $s=\lceil(1+\ln N)/p\rceil$ independent uniform blocks on a pair, the expected number of uncovered $t$-sets is $N(1-p)^s\le Ne^{-ps}<1$. Since $\ln N=O(m^2)$ and $p^{-1}=(4/3)^t(1+O(t^2/q))$,
+\[
+C(2q,3q/2,t)=O_j\bigl(m^2(16/9)^m\bigr)=o(q).
+\]
+As $T$ grows like a constant times $q$, this improves the bound of Theorem~\ref{thm:upper} for every fixed $j\ge-1$ once $m$ is large. The leading term stays the same.
+\end{remark}
+
+\subsection*{Removing the shared-label condition on 24 points}
+
+\begin{theorem}\label{thm:24}
+On three fixed groups of eight points, the minimum number of blocks
+among coset-word designs with blocks of size $12$ covering every $t$-subset is $92$ for $t=5$ and $264$ for
+$t=6$, without any shared-label condition.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:upper} supplies the upper bounds. Identify the seven
+nonzero normals of $\F^3$ with the points of the Fano plane. A line
+consists of the three nonzero elements of a plane in $\F^3$.
+Each point lies on three lines, and two distinct points meet five
+lines between them. We specify tests by the dimensions of the normal
+spaces in the occupied groups only. By Lemma~\ref{lem:normal} each
+dimension $d$ costs $4-d$ points, so all the tests below are realizable.
+A singleton means the unique nonzero normal in dimension one.
+
+Count distinct words. Let $h$ count form I words, $r_i$ count form II
+words whole in group $i$, and $\ell=\sum_i r_i$. For a pair of groups
+$i,k$, consider the half words that leave the remaining group unused.
+Let $A,B$ be the sets of normals in positions $i,k$, respectively,
+that do not occur as the normal of such a half word. Put
+$a=|A|$, $b=|B|$. There are $f_{ik}=14-a-b$ such words.
+The block count is
+\[
+  8h+16\ell+2\sum_{i<k}f_{ik}.
+\]
+Two normals in specified positions are partners if a form I word has
+both entries. The degree of a normal in a position counts all form I
+words with that entry, so each position has degree sum $h$.
+
+\emph{The case $t=5$.}
+If $r_i=0$, the test $(1,3,3)$ with the singleton at $i$ forces
+every normal there to have positive degree. Thus $h\ge7$.
+If $\ell\ge6$, form II alone costs at least $96$ blocks.
+If $2\le\ell\le5$ and $r_i=0$, the test $(0,3)$ with zero at $i$
+forces a half word for each choice of the second group.
+This gives at least $56+32+4=92$ blocks.
+
+Suppose all $r_i$ are positive and $\ell\le5$. Order the counts
+as $u\le v\le w$. Test $(2,2,3)$ in this order, using a grid of
+seven lines by seven lines. Form II words whole in the first two
+positions cover at most $u$ columns and $v$ rows, respectively,
+and those whole in the third cover at most $w$ cells.
+A form I word covers nine cells, so
+\[
+ 9h\ge(7-u)(7-v)-w.
+\]
+For $(1,1,2),(1,1,3),(1,2,2)$ this gives $h\ge4,4,4$,
+respectively, enough in each case. For $(1,1,1)$ there remains a
+six-by-six grid with at most one cell removed. At least five rows
+need six cells each and the sixth needs at least five. Two words
+can cover at most five cells of a row, so these rows need at least
+$5\cdot3+2$ word incidences. Each word meets at most three rows,
+giving $h\ge6$ and at least $96$ blocks.
+
+Now $\ell=0$ or $1$. Some $r_i=0$, so the $(1,3,3)$ test gives
+$h=7+e$ with $e\ge0$. Take any pair with both counts zero.
+For $y\in B$, its partners must meet every line contained in $A$,
+by the test $(2,1)$. A form II word whole in the second group could
+otherwise cover this test. The two zero counts also guarantee
+positive degrees on both sides.
+
+Interchange sides so $a\ge b$. We claim $a+b\le8+e$.
+Otherwise $a\ge5$. If $a\ge6$, the lines in $A$ have no common
+point (even deleting one point leaves four lines), so every $y\in B$
+has degree at least two. Then $e\ge b$, a contradiction.
+If $a=5$, then $b\ge4+e$ and $e\le1$. Deleting two points leaves
+exactly two lines. At least $b-e\ge4$ elements of $B$ have degree
+one, all partnered with their intersection, whose degree is at
+most $1+e\le2$. This proves $f_{ik}\ge6-e$.
+
+For $\ell=0$ we obtain $8(7+e)+6(6-e)\ge92$.
+For $\ell=1$ the pair opposite the sole whole position needs
+at least $6-e$ half words. Each other pair needs at least one by
+$(0,3)$ with zero in the never-whole position, enough if $e\ge1$.
+If $e=0$, all seven degrees in a never-whole position are positive
+and sum to seven, so each normal has a unique partner in the other
+position. If one of these pairs had only one half word, at least six
+normals in the possible whole position would be unchosen. Fix an
+unchosen singleton in the never-whole position. The sole form II
+word cannot fit there. By $(2,1)$ its unique partner must meet
+every line among the six or more unchosen normals, which is impossible.
+Thus both pairs need at least two half words, giving $56+16+2(6+4)=92$
+as a lower bound.
+
+\emph{The case $t=6$.}
+The test $(0,3,3)$ forces $r_i\ge1$ for every $i$.
+In $(1,2,3)$ only form II words whole at the singleton position $i$
+can help among form II words. They remove at most $r_i$ lines
+in the second position, the same lines for every singleton.
+The partners of each singleton must meet all remaining lines.
+Writing $r=\min_i r_i$, we get $h\ge21$ for $r=1$,
+$h\ge14$ for $r=2,3$, and $h\ge7$ for $r=4,5$.
+
+For any pair, $(1,1)$ forces every element of $A\times B$ to be a
+partner pair. Hence $ab\le h$, and $(7-a)(7-b)\ge0$ gives
+$f_{ik}\ge7-\lfloor h/7\rfloor$. The resulting lower bound
+\[
+ 8h+16\ell+6(7-\lfloor h/7\rfloor)
+\]
+increases with $h$. It gives at least $272$ for $r=1,\ell\ge5$,
+$270$ for $r=2,3,\ell\ge8$, and $284$ for $r=4,5$ since
+$\ell\ge12$. For $\ell\ge17$ form II alone suffices.
+
+If $r=2$ and $\ell\le7$, at least two counts are two, since
+$2+3+3>7$. A minimum of three would force $\ell\ge9$.
+Use the two positions with count two. If $h\le17$, at least four
+normals in the first have degree two, since every degree is at
+least two. Their two partners must meet the same five required
+lines in the second position. Exactly two lines are then excluded,
+and the two partners must be the two points outside their union.
+Thus these two points each have degree at least four while the
+other five each have degree at least two, forcing $h\ge18$.
+With $\ell\ge6$ the displayed bound now gives at least $270$.
+
+Finally $\ell=3$ or $4$. Some $r_i=1$, so $(1,2,3)$ at that
+position gives $h=21+e$, $e\ge0$. All $r_i\le2$.
+Testing $(0,2)$ in both orders leaves at least five lines on each
+side to be met by chosen half-word normals. Thus $f_{ik}\ge4$.
+For a pair with both counts one at least six lines remain on
+each side, so $a,b\le4$. Also $(1,2,3)$ in both directions forces
+at least three distinct partners for every normal in this pair.
+If $a+b>6+e$, one size is four and the other at least three,
+with $e\le1$. The rectangle $A\times B$ forces at least three
+normals in one position to have degree at least four, impossible
+with only $e$ degrees above the baseline of $21$.
+Thus $f_{ik}\ge8-e$ for such pairs.
+For $\ell=3$ all three qualify, giving at least
+$216+8e+6(8-e)\ge264$ blocks. For $\ell=4$ at least one qualifies,
+giving at least $232+8e+2(8-e+4+4)\ge264$ blocks.
+\end{proof}
+
+
 \section{Computer checks}\label{sec:checks}
 
 The proofs above do not depend on a computer. We used programs available in \cite{repo} to look for mistakes in the statements and proofs.
 
-\emph{Upper bound.} For every pair $(m,j)$ with $2\le m\le6$ and $-1\le j\le m-2$, which gives all $20$ values in Table~\ref{tab:values}, we generated the word list and tested every system of normal spaces of Lemma~\ref{lem:normal} with $s_i\le m+1$. None was left uncovered. The largest case, $C(192,96,12)$, has $6{,}455{,}852{,}892$ systems. For $m\le4$, except for $C(48,24,9)$, we also wrote out the blocks and checked every $t$-subset directly.
+\emph{Upper bound.} For every pair $(m,j)$ with $2\le m\le6$ and $-1\le j\le m-2$, which gives all $20$ values in Table~\ref{tab:values}, we generated the word list and tested every system of normal spaces that comes from $t$ points, affinely independent in each group. None was left uncovered. The largest case, $C(192,96,12)$, has $6{,}455{,}852{,}892$ systems. For $m\le4$, except for $C(48,24,9)$, we also wrote out the blocks and checked every $t$-subset directly.
 
-\emph{Lower bound.} We computed the exact minimum over all shared-label designs by integer programming with the HiGHS solver \cite{highs}. For $C(12,6,5)$, $C(12,6,4)$, $C(24,12,7)$, $C(24,12,6)$ and $C(24,12,5)$ it is $156$, $48$, $812$, $264$ and $92$, as Theorem~\ref{thm:lower} says. For $C(12,6,4)$ the minimum over \emph{all} coset-word designs is also $48$. For $C(48,24,7)$ and $C(48,24,6)$ the solver found nothing below $492$ and $180$ but did not finish. For $C(48,24,6)$, where $j=2$, a smaller integer program confirms that the design of Theorem~\ref{thm:upper} needs $T=10$ half words for each unused group once its other words are fixed.
+\emph{Lower bound.} We computed the exact minimum over all shared-label designs by integer programming with the HiGHS solver \cite{highs}. For $C(12,6,5)$, $C(12,6,4)$, $C(24,12,7)$, $C(24,12,6)$ and $C(24,12,5)$ it is $156$, $48$, $812$, $264$ and $92$, as Theorem~\ref{thm:lower} says. For $C(12,6,4)$ the minimum over \emph{all} coset-word designs is also $48$. For $C(24,12,5)$ and $C(24,12,6)$ the program over all coset-word designs did not finish, and the minimum is proved by hand in Theorem~\ref{thm:24}. Two smaller integer programs confirm the two bounds on $a+b$ in that proof. For $C(48,24,7)$ and $C(48,24,6)$ the solver found nothing below $492$ and $180$ but did not finish. For $C(48,24,6)$ its proven lower bound was $164$ when we stopped it, so the case $j=2$ of Theorem~\ref{thm:lower} rests on the proof alone. For $C(48,24,6)$, where $j=2$, a smaller integer program confirms that the design of Theorem~\ref{thm:upper} needs $T=10$ half words for each unused group once its other words are fixed.
+
+\emph{Remark~\ref{rem:pairs}.} We tested the $43$ blocks on all $10{,}518{,}300$ eight-subsets of $32$ points. We tested the words of forms I and II on every system that uses all three groups, which gives $2{,}831{,}109$ systems for $C(96,48,8)$ and $102{,}403{,}791$ for $C(192,96,8)$. None was left uncovered.
 
 \section{Designs found by search}\label{sec:records}
 
@@ -344,13 +497,13 @@ $(31,16,8)$ & & 1{,}981 & 2{,}628 & 2{,}015 & C-190 \cite{cairn}\\
 \end{tabular}
 \end{table}
 
-The Covering Repository listed exactly these ten sizes when we read it on December 26, 2026. Records in such tables change quickly, and we make no claim that any of these designs is optimal.
+On December 26, 2026, the Covering Repository listed the block counts in the third column for these ten parameter sets. Records in such tables change quickly, and we make no claim that any of these designs is optimal.
 
 \section{Open questions}
 
 \begin{enumerate}
 \item For $j\ge3$, does Theorem~\ref{thm:upper} minimize the total number of blocks among shared-label designs? The first case is $C(96,48,7)$, for which the construction uses $332$ blocks. Remark~\ref{rem:half} shows that minimizing half words alone is a different problem.
-\item Can a coset-word design without shared labels have fewer blocks than Theorem~\ref{thm:upper} for some $j\ge0$? The smallest cases that our integer programs did not settle are $C(24,12,6)$ and $C(24,12,5)$.
+\item For $m\ge4$ and $0\le j\le m-2$, can a coset-word design without shared labels have fewer blocks than Theorem~\ref{thm:upper}? For $m=3$ the answer is no by Theorem~\ref{thm:24}, and for $m=2$ by the computation in Section~\ref{sec:checks}.
 \item Is there a similar construction for four or more groups, or for cosets over other fields with blocks of a third or a quarter of the points? The sizes in Table~\ref{tab:records} for four and five groups come from search only.
 \end{enumerate}
 
@@ -373,6 +526,9 @@ A. Castro Puertas, \emph{Covering designs with half-size blocks from binary affi
 
 \bibitem{covrep}
 Covering Repository. \url{https://coveringrepository.com}. Consulted December 24 and 26, 2026.
+
+\bibitem{es}
+P. Erd\H{o}s and J. Spencer, \emph{Probabilistic methods in combinatorics}, Academic Press, New York, 1974, pp.~74--75.
 
 \bibitem{ljcr}
 D. M. Gordon, \emph{La Jolla Coverings Repository}, version 1.2.1, Zenodo, November 10, 2026. \url{https://doi.org/10.5281/zenodo.24119701}.
