@@ -1,0 +1,16 @@
+C(16,8,5) <= 118 (shift)
+  all 4368 t-subsets: 0 missed
+  choices of normal spaces: 168, missed 0
+C(32,16,6) <= 246 (shift)
+  all 906192 t-subsets: 0 missed
+  choices of normal spaces: 3260, missed 0
+C(64,32,7) <= 502 (shift)
+  choices of normal spaces: 140952, missed 0
+C(128,64,8) <= 1014 (shift)
+  choices of normal spaces: 14439533, missed 0
+C(40,20,7) <= 724 (shift)
+  choices of normal spaces: 22665, missed 0
+C(48,24,8) <= 3756 (shift)
+  choices of normal spaces: 155067, missed 0
+C(256,128,9) <= 1990 (subspaces)
+  choices of normal spaces: 3602055468, missed 0

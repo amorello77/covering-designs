@@ -1,0 +1,44 @@
+g 4 m 1 Schoenheim 70 2^g q 32 shift (None, None) subspaces (70, [3]) best/2^g q 2.188
+g 4 m 2 Schoenheim 82 2^g q 64 shift (118, [4]) subspaces (166, [7]) best/2^g q 1.844
+g 4 m 3 Schoenheim 146 2^g q 128 shift (246, [8]) subspaces (326, [13]) best/2^g q 1.922
+g 4 m 4 Schoenheim 274 2^g q 256 shift (502, [16]) subspaces (582, [21]) best/2^g q 1.961
+g 4 m 5 Schoenheim 530 2^g q 512 shift (1014, [32]) subspaces (1094, [37]) best/2^g q 1.980
+g 4 m 6 Schoenheim 1042 2^g q 1024 shift (2038, [64]) subspaces (1990, [61]) best/2^g q 1.943
+g 4 m 7 Schoenheim 2066 2^g q 2048 shift (4086, [128]) subspaces (3526, [93]) best/2^g q 1.722
+g 4 m 8 Schoenheim 4114 2^g q 4096 shift (8182, [256]) subspaces (6598, [157]) best/2^g q 1.611
+g 4 m 9 Schoenheim 8210 2^g q 8192 shift (16374, [512]) subspaces (12230, [253]) best/2^g q 1.493
+g 4 m 10 Schoenheim 16402 2^g q 16384 shift (32758, [1024]) subspaces (22470, [381]) best/2^g q 1.371
+g 4 m 11 Schoenheim 32786 2^g q 32768 shift (65526, [2048]) subspaces (42950, [637]) best/2^g q 1.311
+g 4 m 12 Schoenheim 65554 2^g q 65536 shift (131062, [4096]) subspaces (81862, [1021]) best/2^g q 1.249
+g 4 m 13 Schoenheim 131090 2^g q 131072 shift (262134, [8192]) subspaces (155590, [1533]) best/2^g q 1.187
+g 4 m 14 Schoenheim 262162 2^g q 262144 shift (524278, [16384]) subspaces (303046, [2557]) best/2^g q 1.156
+g 5 m 1 Schoenheim 252 2^g q 64 shift (None, None) subspaces (252, [4, 3]) best/2^g q 3.938
+g 5 m 2 Schoenheim 190 2^g q 128 shift (436, [4, 9]) subspaces (676, [10, 9]) best/2^g q 3.406
+g 5 m 3 Schoenheim 304 2^g q 256 shift (724, [8, 9]) subspaces (1204, [20, 9]) best/2^g q 2.828
+g 5 m 4 Schoenheim 560 2^g q 512 shift (1300, [16, 9]) subspaces (2100, [36, 9]) best/2^g q 2.539
+g 5 m 5 Schoenheim 1072 2^g q 1024 shift (2692, [32, 21]) subspaces (3812, [60, 21]) best/2^g q 2.629
+g 5 m 6 Schoenheim 2096 2^g q 2048 shift (4996, [64, 21]) subspaces (6756, [108, 21]) best/2^g q 2.439
+g 5 m 7 Schoenheim 4144 2^g q 4096 shift (9604, [128, 21]) subspaces (12004, [188, 21]) best/2^g q 2.345
+g 5 m 8 Schoenheim 8240 2^g q 8192 shift (19300, [256, 45]) subspaces (21700, [316, 45]) best/2^g q 2.356
+g 5 m 9 Schoenheim 16432 2^g q 16384 shift (37732, [512, 45]) subspaces (37572, [508, 45]) best/2^g q 2.293
+g 5 m 10 Schoenheim 32816 2^g q 32768 shift (74596, [1024, 45]) subspaces (69316, [892, 45]) best/2^g q 2.115
+g 5 m 11 Schoenheim 65584 2^g q 65536 shift (149284, [2048, 93]) subspaces (128644, [1532, 93]) best/2^g q 1.963
+g 5 m 12 Schoenheim 131120 2^g q 131072 shift (296740, [4096, 93]) subspaces (235140, [2556, 93]) best/2^g q 1.794
+g 5 m 13 Schoenheim 262192 2^g q 262144 shift (591652, [8192, 93]) subspaces (427652, [4092, 93]) best/2^g q 1.631
+g 5 m 14 Schoenheim 524336 2^g q 524288 shift (1183396, [16384, 189]) subspaces (814596, [7164, 189]) best/2^g q 1.554
+g 6 m 1 Schoenheim 924 2^g q 128 shift (None, None) subspaces (924, [5, 6]) best/2^g q 7.219
+g 6 m 2 Schoenheim 498 2^g q 256 shift (None, None) subspaces (2540, [13, 18]) best/2^g q 9.922
+g 6 m 3 Schoenheim 672 2^g q 512 shift (3756, [8, 42]) subspaces (5580, [27, 42]) best/2^g q 7.336
+g 6 m 4 Schoenheim 1154 2^g q 1024 shift (5036, [16, 42]) subspaces (8396, [51, 42]) best/2^g q 4.918
+g 6 m 5 Schoenheim 2172 2^g q 2048 shift (10476, [32, 90]) subspaces (16140, [91, 90]) best/2^g q 5.115
+g 6 m 6 Schoenheim 4220 2^g q 4096 shift (15596, [64, 90]) subspaces (24332, [155, 90]) best/2^g q 3.808
+g 6 m 7 Schoenheim 8316 2^g q 8192 shift (31596, [128, 186]) subspaces (46476, [283, 186]) best/2^g q 3.857
+g 6 m 8 Schoenheim 16508 2^g q 16384 shift (52076, [256, 186]) subspaces (76172, [507, 186]) best/2^g q 3.178
+g 6 m 9 Schoenheim 32892 2^g q 32768 shift (104556, [512, 378]) subspaces (140940, [891, 378]) best/2^g q 3.191
+g 6 m 10 Schoenheim 65660 2^g q 65536 shift (186476, [1024, 378]) subspaces (235148, [1531, 378]) best/2^g q 2.845
+g 6 m 11 Schoenheim 131196 2^g q 131072 shift (373356, [2048, 762]) subspaces (422028, [2555, 762]) best/2^g q 2.848
+g 6 m 12 Schoenheim 262268 2^g q 262144 shift (701036, [4096, 762]) subspaces (749708, [4603, 762]) best/2^g q 2.674
+g 6 m 13 Schoenheim 524412 2^g q 524288 shift (1402476, [8192, 1530]) subspaces (1401996, [8187, 1530]) best/2^g q 2.674
+g 6 m 14 Schoenheim 1048700 2^g q 1048576 shift (2713196, [16384, 1530]) subspaces (2516108, [14331, 1530]) best/2^g q 2.400
+Schoenheim >= 2^g q for g <= 11, m < 40: ok
+arbitrary blocks first below the affine construction at m = 86

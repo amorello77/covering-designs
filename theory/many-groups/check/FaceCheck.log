@@ -1,0 +1,34 @@
+normal triples missed by diagonals: 12483
+rows used: 4720
+paired controls: 96
+P=1,1,1 cases=6 survivors=0
+P=1,1,2 cases=65 survivors=0
+P=1,2,3 cases=33 survivors=0
+P=1,2,4 cases=148 survivors=0
+k=3 total=252 survivors=0
+P=1,1,1,1 cases=11 survivors=0
+P=1,1,1,2 cases=184 survivors=0
+P=1,1,2,2 cases=148 survivors=0
+P=1,1,2,3 cases=294 survivors=0
+P=1,1,2,4 cases=2085 survivors=0
+P=1,2,3,4 cases=1538 survivors=0
+P=1,2,4,7 cases=443 survivors=0
+P=1,2,4,8 cases=2340 survivors=0
+k=4 total=7043 survivors=0
+P=1,1,1,1,1 cases=16 survivors=0
+P=1,1,1,1,2 cases=433 survivors=0
+P=1,1,1,2,2 cases=871 survivors=0
+P=1,1,1,2,3 cases=941 survivors=0
+P=1,1,1,2,4 cases=7915 survivors=0
+P=1,1,2,2,3 cases=1412 survivors=0
+P=1,1,2,2,4 cases=12400 survivors=0
+P=1,1,2,3,4 cases=26305 survivors=0
+P=1,1,2,4,6 cases=9047 survivors=0
+P=1,1,2,4,7 cases=9047 survivors=0
+P=1,1,2,4,8 cases=60390 survivors=0
+P=1,2,3,4,5 cases=14320 survivors=0
+P=1,2,3,4,8 cases=65191 survivors=0
+P=1,2,4,7,8 cases=33180 survivors=0
+P=1,2,4,8,15 cases=6874 survivors=0
+k=5 total=248342 survivors=0
+

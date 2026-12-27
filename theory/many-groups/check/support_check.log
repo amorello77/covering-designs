@@ -1,0 +1,45 @@
+q=8: 339 targets missed by the diagonals, 280 used, 14 spaces P, group order 168
+orbits of 1-sets by Burnside: 2
+control: 200 of 200 full sets from shift families survive with 8 words, 0 with 7 words
+m=3 total=7 k=1: 49 sets tested (every orbit at least once), 0 survive
+q=8: 339 targets missed by the diagonals, 280 used, 14 spaces P, group order 168
+orbits of 1-sets by Burnside: 2
+control: 200 of 200 full sets from shift families survive with 8 words, 0 with 7 words
+  survivor A=(1,2) S=7f
+  survivor A=(1,3) S=7f
+  survivor A=(1,4) S=7f
+m=3 total=8 k=1: 49 sets tested (every orbit at least once), 42 survive
+q=8: 339 targets missed by the diagonals, 280 used, 14 spaces P, group order 168
+orbits of 1-sets: 2
+orbits of 2-sets by Burnside: 15
+control: 200 of 200 full sets from shift families survive with 8 words, 0 with 7 words
+m=3 total=7 k=2: 96 sets tested (every orbit at least once), 0 survive
+q=8: 339 targets missed by the diagonals, 280 used, 14 spaces P, group order 168
+orbits of 1-sets: 2
+orbits of 2-sets by Burnside: 15
+control: 200 of 200 full sets from shift families survive with 8 words, 0 with 7 words
+  survivor A=(1,1)(2,2) S=7b
+  survivor A=(1,2)(2,1) S=7b
+  survivor A=(1,1)(3,3) S=7d
+m=3 total=8 k=2: 96 sets tested (every orbit at least once), 11 survive
+q=16: 12483 targets missed by the diagonals, 4720 used, 50 spaces P, group order 20160
+orbits of 1-sets: 2
+orbits of 2-sets: 16
+orbits of 3-sets by Burnside: 252
+control: 200 of 200 full sets from shift families survive with 16 words, 0 with 15 words
+m=4 total=15 k=3: 3568 sets tested (every orbit at least once), 0 survive
+q=16: 12483 targets missed by the diagonals, 4720 used, 50 spaces P, group order 20160
+orbits of 1-sets: 2
+orbits of 2-sets: 16
+orbits of 3-sets: 252
+orbits of 4-sets by Burnside: 7043
+control: 200 of 200 full sets from shift families survive with 16 words, 0 with 15 words
+m=4 total=15 k=4: 55944 sets tested (every orbit at least once), 0 survive
+q=16: 12483 targets missed by the diagonals, 4720 used, 50 spaces P, group order 20160
+orbits of 1-sets: 2
+orbits of 2-sets: 16
+orbits of 3-sets: 252
+orbits of 4-sets: 7043
+orbits of 5-sets by Burnside: 248342
+control: 200 of 200 full sets from shift families survive with 16 words, 0 with 15 words
+m=4 total=15 k=5: 1556503 sets tested (every orbit at least once), 0 survive

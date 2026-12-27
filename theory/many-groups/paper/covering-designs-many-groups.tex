@@ -1,0 +1,445 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={Completing the hyperplane covering on several groups of points},pdfauthor={Adam Morello}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\nz}{\setminus\{0\}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Aff}{A_{\mathrm{aff}}}
+\newcommand{\Any}{A_{\mathrm{any}}}
+\newcommand{\full}{\mathsf{F}}
+
+\title[Completing the hyperplane covering]{Completing the hyperplane covering\\ on several groups of points}
+\author{Adam Morello}
+\date{December 27, 2026. Draft, not yet reviewed by a mathematician.}
+\subjclass[2020]{Primary 05B40; Secondary 51E20}
+\keywords{Covering design, affine hyperplane, binary vector space, Sch\"onheim bound}
+
+\begin{document}
+
+\begin{abstract}
+Let $C(v,k,t)$ be the least number of $k$-subsets of a $v$-set that together contain every $t$-subset. We study $v=gq$ points in $g\ge3$ groups of $q=2^m$, with blocks of $gq/2$ points and $t=m+g-1$. The hyperplanes of the affine space of dimension $t$ over $\F$ give $2^g(q-1)$ blocks of the right size, which cover every $t$-set that meets all groups. We ask what it costs to cover the other $t$-sets. For fixed $g$ the cost is of smaller order, and with a bound of Sch\"onheim this gives $C(gq,gq/2,m+g-1)=(1+o(1))\,2^gq$. We give a simple rule, the \emph{shift rule}. For $q\ge g-1$, together with the initial hyperplane blocks, it covers all $t$-sets that miss exactly one group, using $q$ words for each omitted group. For $g=4$ it gives $C(4q,2q,m+3)\le32q-10$. For $g-1\le q\le3(g-1)$ no fewer words of the same kind suffice, and for $g\ge4$ every minimum solution comes from the rule. This explains a list of $53{,}760$ solutions that Castro Puertas found by computer for $g=5$, $q=8$. For large $q$ the rule is not the best choice. The least number of added blocks has order exactly $q^{1-1/(g-1)}$ if each block must meet every group in an affine subspace or not at all, and is $q^{\log_2(2-2/g)+o(1)}$, which is smaller, if the added blocks are arbitrary. We know of no published record that these coverings improve.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{$(v,k,t)$ covering design} is a family of $k$-subsets (\emph{blocks}) of a $v$-set such that every $t$-subset lies in at least one block. The least number of blocks is the \emph{covering number} $C(v,k,t)$. See \cite{gkp} for general constructions.
+
+Throughout, $g\ge3$ and $m\ge1$ are integers, and
+\[
+q=2^m,\qquad h=g-1,\qquad V=\F^m,\qquad v=gq,\qquad k=gq/2,\qquad t=m+g-1 .
+\]
+The points are $g$ disjoint copies of $V$, called \emph{groups}. A \emph{target} is a $t$-set of points. Note that $t\le k$.
+
+\subsection*{The starting family}
+The $2^{t+1}-2$ affine hyperplanes of $\F^t$ cover every $t$-subset of $\F^t$ (\cite[Theorem~2]{gkps} with field size $2$). Place the groups in $\F^t=V\times\F^{g-1}$ as $V\times\{p_j\}$, where $p_1,\dots,p_g$ are affinely independent. A hyperplane whose equation involves $V$ then meets every group in half of its points. There are $2^g(q-1)$ of these, and they form the family
+\[
+\D=\bigl\{\text{blocks }\{x\cdot p=\varepsilon_j\}\text{ in group }j,\ j=1,\dots,g\ :\ x\in V\nz,\ \varepsilon\in\F^g\bigr\}.
+\]
+The other hyperplanes contain or miss each group completely, and most of them have the wrong size. Restricting a known covering and repairing its oversized blocks is called an \emph{induced covering} \cite[Section~4]{gkp}. As we show below, $\D$ already covers every target that meets all groups. The question of this paper is what it costs to \emph{complete} $\D$, that is, to cover the targets it misses. Each such target misses at least one group.
+
+\subsection*{Results}
+
+\begin{theorem}\label{thm:main}
+For fixed $g\ge3$ and $m\to\infty$,
+\[
+2^gq\ \le\ C\bigl(gq,\tfrac{gq}2,m+g-1\bigr)\ \le\ 2^gq+O_g\bigl(q^{1-1/(g-1)}\bigr).
+\]
+The lower bound holds for all $g\ge3$ and $m\ge1$.
+\end{theorem}
+
+The lower bound comes from Sch\"onheim's recursion \cite{schonheim}, and the leading term of the upper bound is the standard hyperplane covering. What we add is a completion of smaller order. The convergence is slow. For $g=4$ our smallest coverings have about $1.94$ times $2^gq$ blocks at $q=64$ and $1.37$ times at $q=1024$.
+
+\begin{theorem}[Shift rule]\label{thm:shift}
+Let $q\ge g-1$, fix a group to be omitted, and number the others $1,\dots,h$. Choose distinct $a_1,\dots,a_h\in V$ and any function $f\colon V\to\{1,\dots,h\}$ with $f(a_j)=j$. For each $z\in V$ take all blocks that contain group $f(z)$, miss the omitted group, and meet every other group $j$ in a half $\{(z+a_j)\cdot p=\varepsilon_j\}$. These $2^{g-2}q$ blocks and $\D$ cover every target that meets exactly the $h$ groups $1,\dots,h$. For $g=4$ and $q\ge4$ this gives
+\[
+C(4q,2q,m+3)\le 32q-10 .
+\]
+\end{theorem}
+
+The $2^{g-2}$ blocks with the same $z$ form a \emph{word}. More generally, call any set of blocks a word if it consists of all blocks that miss the omitted group, contain one given group, and meet every other group $j$ in one of the two halves with a given nonzero normal $x_j$. A \emph{completing family} for the omitted group is a set of words that together with $\D$ covers every target meeting exactly the other $h$ groups. The families in Theorem~\ref{thm:shift} are called \emph{shift families}.
+
+\begin{theorem}\label{thm:min}
+Let $g\ge3$ and $m\ge 1$. If $q\le 3(g-1)$, every completing family has at least $q$ words. So for $g-1\le q\le3(g-1)$ the minimum is exactly $q$.
+\end{theorem}
+
+\begin{theorem}\label{thm:class}
+Let $g\ge4$ and $g-1\le q\le3(g-1)$. The completing families with $q$ words are exactly the shift families, and there are $\frac{(q-1)!}{(q-h)!}\,h^{\,q-h}$ of them.
+\end{theorem}
+
+For every $g\ge3$ some power of two lies in this range. For $g=4$ and $q=16$, just outside it, the minimum is still $16$, by a proof that uses a computer (Theorem~\ref{thm:sixteen}). Now let $\Any$ be the least number of blocks of size $k$ that must be added to $\D$ to obtain a covering, and let $\Aff$ be the least number when each added block has to meet every group in an affine subspace of $V$ or not at all. The added blocks need not form words.
+
+\begin{theorem}\label{thm:growth}
+Let $\alpha=\log_2(2-2/g)$. For fixed $g\ge3$,
+\[
+\tfrac14 q^{1-1/(g-1)}\le \Aff=O_g\bigl(q^{1-1/(g-1)}\bigr),
+\qquad
+\tfrac14q^{\alpha}\le\Any=O_g\bigl(m\log(m+1)\,q^{\alpha}\bigr),
+\]
+and $\alpha<1-1/(g-1)$. The two lower bounds hold for all $m\ge1$.
+\end{theorem}
+
+For $g=4$ the exponents are $2/3$ and $\log_2\frac32\approx0.585$. The better bound for arbitrary blocks is a statement about very large $q$. For $g=4$, let $q'$ be the smallest power of two with $q'\ge t^2$. The estimate $4\binom{3q'}t\bigl(1+\ln\binom{2q'}t\bigr)/\binom{2q'}t$ from our proof for arbitrary blocks first drops below the $16n_1+6$ blocks added in Theorem~\ref{thm:upper} at $q=2^{86}$. This compares two upper bounds and says nothing about where the true minima cross.
+
+\subsection*{Limits}
+Theorems~\ref{thm:min}--\ref{thm:growth} concern completions of the fixed family $\D$. They are not lower bounds on $C(v,k,t)$. Only the lower bound in Theorem~\ref{thm:main} is. Smaller coverings than ours are known at every size in Table~\ref{tab:values} that we could compare with a published table.
+
+\subsection*{Earlier work}
+Castro Puertas \cite{castro} treats $q=8$, $g=5$ in his Appendix~B. He gives a $618$-block design, proves that $8$ words are needed for each omitted group, and finds by computer all $53{,}760$ families of $8$ words, in $28$ orbits. His Appendix~B.3 already derives the single-full-position formula and the common sum for a position full twice in this case. Our Theorem~\ref{thm:class} implies that all these families are shift families. Our proofs of Theorems~\ref{thm:min} and~\ref{thm:class} extend his arguments, and Theorem~\ref{thm:class} gives $\frac{7!}{4!}\cdot4^4=53{,}760$ for this case. Dwares \cite{dwares} studies coverings with at most one block more than the hyperplane covering, on a single copy of the space. The case of three groups and larger $t$ is treated in \cite{castro,morello}. The asymptotic results of \cite{gkps} are for fixed $k$ and $t$, while here both grow with $v$. We searched the web and the sources cited here for the other statements in this section and found none of them. That was not an exhaustive search of the literature.
+
+\subsection*{Use of AI}
+The constructions and proofs in this paper were found by large language models, which also drafted the text. The author directed the research and is responsible for the paper. Claude (Anthropic) found the shift rule, the proof of Theorem~\ref{thm:min} and the reduction and gluing steps of Theorem~\ref{thm:class}, proposed Theorem~\ref{thm:sixteen}, wrote most of the programs and drafted the text. ChatGPT (OpenAI) derived the subspace completion bound, the application of Sch\"onheim's recursion in Theorem~\ref{thm:main}, the general common-sum observation in Lemma~\ref{lem:common}, and the proof of Theorem~\ref{thm:sixteen}, which replaced a faulty one by Claude. Claude and Gemini (Google) found an averaging error in the first version of the subspace construction. Claude extended the lower bound to individual affine slices. ChatGPT and Claude developed the arbitrary-block bounds, with the compressed upper estimate due to ChatGPT. Gemini supplied the hand proof of Lemmas~\ref{lem:distinct}--\ref{lem:cosets}. Gemini and ChatGPT both derived the count in Theorem~\ref{thm:class}. Each system checked proofs of the others. The AI systems are not authors. No mathematician has reviewed the proofs.
+
+\section{Targets and normal spaces}\label{sec:targets}
+
+Let a target $T$ have $s_i$ points in group $i$. If $s_i>0$, the group is \emph{occupied}. Put $r_i=s_i-1$ and let $N_i\le V$ be the space of all $x$ such that $x\cdot p$ is constant on the points of $T$ in group $i$. The differences of these points span a space of dimension at most $r_i$, so $\codim N_i\le r_i$. If $T$ misses exactly $e$ groups, then
+\begin{equation}\label{eq:sum}
+\sum_{i\text{ occupied}} r_i=t-(g-e)=m+e-1 .
+\end{equation}
+
+A half with normal $x\ne0$ in group $i$ can be chosen to contain the points of $T$ in that group exactly when $x\in N_i$. The family $\D$ and all words contain, for each choice of normals, all choices of halves. So a set of blocks of this kind covers $T$ if and only if some choice of normals has $x_i\in N_i$ in every occupied group $i$ that it halves, and it misses no occupied group. In particular, $\D$ covers $T$ if and only if $\bigcap_{i\text{ occupied}}N_i\ne0$. For $e=0$ this always holds, because the codimensions add up to at most $m-1$. The single blocks in the lower bounds of Section~\ref{sec:cost} do not have to come in such sets.
+
+Conversely, let subspaces $N_i\le V$ be given for $h$ groups with $\sum\codim N_i=m$. Take $0$ and a basis of $N_i^\perp$ in each of these groups. This is a target, since it has $m+h=t$ points, and its normal spaces are the given $N_i$. We say that we \emph{test} with $(N_i)$. Spaces $N_i$ that are not mentioned equal $V$, which means one point in that group.
+
+\section{The lower bound in Theorem~\ref{thm:main}}
+
+Counting blocks through a point gives $C(v,k,t)\ge\lceil\frac vk\,C(v-1,k-1,t-1)\rceil$ \cite{schonheim}. Put $L_i=C(2k-i,k-i,t-i)$, so $L_t=1$ and
+\[
+L_i\ge\Bigl\lceil\frac{2k-i}{k-i}\,L_{i+1}\Bigr\rceil\qquad(0\le i<t).
+\]
+For $i\ge1$ the factor exceeds $2$, so $L_i\ge2L_{i+1}+1$. Hence $L_2\ge2^{t-1}-1$. For $i=1$ the factor is $2+\frac1{k-1}$, which gives
+\[
+L_1\ge 2^t-2+\Bigl\lceil\frac{2^{t-1}-1}{k-1}\Bigr\rceil .
+\]
+Since $2^{t-1}=2^{g-2}q>gq/2=k$ for $g\ge3$, the last term is at least $2$. So $L_1\ge2^t$ and $C(2k,k,t)=L_0\ge2L_1\ge2^{t+1}=2^gq$.\qed
+
+\medskip
+This bound is about twice the counting bound $\binom vt/\binom kt=(1+o(1))2^t$.
+
+\section{The shift rule}
+
+\begin{proof}[Proof of Theorem~\ref{thm:shift}]
+A normal $z+a_j$ is zero only if $z=a_j$, and then $f(z)=j$ and group $j$ is not halved. So all normals used are nonzero, and each block has $q+(g-2)q/2=k$ points.
+
+Let $T$ meet exactly the groups $1,\dots,h$ and suppose $\D$ does not cover it. Then $\bigcap_jN_j=0$ and by \eqref{eq:sum}
+\[
+m=\codim\bigcap_jN_j\le\sum_j\codim N_j\le\sum_jr_j=m .
+\]
+So the linear map $V\to\bigoplus_jV/N_j$, $z\mapsto(z+N_j)_j$, is injective between spaces of the same dimension, and hence bijective. Some $z$ maps to $(a_j+N_j)_j$. For this $z$ we have $z+a_j\in N_j$ for every $j$, so the word of $z$ covers $T$.
+
+Now let $g=4$. We use a shift family for each of the four omitted groups. Targets that meet at most two groups are covered by the six blocks that consist of two groups. The total is $16(q-1)+4\cdot4q+6=32q-10$.
+\end{proof}
+
+\section{The minimum number of words}
+
+Fix the omitted group. We describe a word by its \emph{entries}: at each of the $h$ positions $j$ the entry is either $\full$ (the word contains group $j$) or a nonzero normal. Exactly one entry is $\full$, and we say that the word is \emph{full} at that position.
+
+\begin{lemma}\label{lem:common}
+In a completing family, let position $i$ be full in exactly $k_i$ words. Then $k_i\ge1$, and if $k_i\le2$ the family has at least $q$ words. If $k_i=2$ and the family has exactly $q$ words, there is a vector $u\ne0$ such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item at every position $j\ne i$ the entries of the two words that are full at $i$ are $p_j$ and $p_j+u$ for some $p_j\in V\setminus\{0,u\}$, and
+\item for each $c\in V\setminus\{0,u\}$ exactly one word $w_c$ has entry $c$ at $i$, and no word has entry $u$ at $i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Test with $N_i=0$. No word with a normal at $i$ covers this target, and $\D$ does not. So $k_i\ge1$.
+
+Let $j\ne i$ and $c\ne0$, and suppose that some $d$ satisfies $c\cdot d=1$ and $p\cdot d=1$ for the entries $p$ at $j$ of all words that are full at $i$. Test with $N_i=\{0,c\}$ and $N_j=d^\perp$. The codimensions are $m-1$ and $1$. The family $\D$ does not cover the target since $c\notin d^\perp$, and the words that are full at $i$ do not cover it either. So some word has entry $c$ at $i$. A word has only one entry at $i$, so different $c$ need different words.
+
+If $k_i=1$, there is only one $p$, and $d$ exists for each of the $q-1$ vectors $c\ne0$. This gives at least $(q-1)+1$ words. If $k_i=2$, let $p,p'$ be the two entries at $j$. The equations are contradictory only if an odd number of the vectors $c,p,p'$ add up to $0$, that is, if $c=p+p'$. So there are at least $(q-2)+2$ words. If there are exactly $q$, then $u=p+p'$ is nonzero, and each $c\in V\setminus\{0,u\}$ occurs exactly once at $i$ and $u$ never occurs. So $u$ does not depend on $j$. Finally, $p,p'\ne0$ gives $p\notin\{0,u\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+By Lemma~\ref{lem:common}, a family with fewer than $q$ words is full at least three times at every position. As each word is full only once, it has at least $3h\ge q$ words, a contradiction. For $q\ge g-1$, Theorem~\ref{thm:shift} gives a completing family with $q$ words.
+\end{proof}
+
+\section{All minimum families}
+
+In this section we prove the following statement.
+
+\begin{theorem}\label{thm:full}
+Let $h\ge3$. Every completing family with exactly $q$ words in which some position is full at most twice is a shift family.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:class} from Theorem~\ref{thm:full}]
+If every position were full at least three times, then $q\ge3h$, so $q=3h$, which is not a power of two. So Theorem~\ref{thm:full} applies.
+
+For the count, let a shift family be given by $(a,f)$. For two positions $j,l$ choose a third position $r$. The word with $z=a_r$ is full at $r$, and its entries at $j$ and $l$ add up to $a_j+a_l$. In every other word that is not full at $j$ or $l$ the sum is the same. So the family determines $a$ up to adding one vector to all $a_j$, and this change gives the same family if $f$ is shifted accordingly. If $a_1=0$, the family determines $a$, and each word determines its $z$ and $f(z)$. There are $(q-1)!/(q-h)!$ choices for $a_2,\dots,a_h$ and $h^{q-h}$ for the values of $f$ outside $\{a_1,\dots,a_h\}$.
+\end{proof}
+
+The condition $h\ge3$ is needed in the count. For $g=3$ and $q=4$ the formula gives $12$, but there are only $9$ families.
+
+We use a simple fact. If the equations $v_1\cdot d=\dots=v_r\cdot d=1$ have a solution $d_0$, then a vector $x$ is orthogonal to all solutions if and only if $x$ is the sum of an even number of the $v_i$. Indeed, the solutions form the coset $d_0+W^\perp$ with $W=\gen{v_1,\dots,v_r}$. So $x$ is orthogonal to all of them if and only if $x\in W$ and $x\cdot d_0=0$, and $x\cdot d_0$ is the parity of the number of terms in any expression of $x$ as a sum of the $v_i$.
+
+\subsection{A position that is full once}
+Let only the word $w_0$ be full at $i$, with entries $p_j$ at $j\ne i$. By the proof of Lemma~\ref{lem:common}, each $c\ne0$ is the entry at $i$ of exactly one word $w_c$, and $w_c$ covers all test targets with $N_i=\{0,c\}$, $N_j=d^\perp$ and $c\cdot d=p_j\cdot d=1$. So the entry of $w_c$ at $j$ is $\full$ or orthogonal to all such $d$. By the fact it is $\full$ or $c+p_j$, and it is $\full$ if $c=p_j$. A word is full only once, so the $p_j$ are distinct. With $a_i=0$, $a_j=p_j$ and $f(z)$ the position where $w_z$ is full, this is the shift family of $(a,f)$.
+
+\subsection{A position that is full twice}
+Now let $i$ be full in exactly two words $W_1,W_2$, and let $u$, $p_j$, $w_c$ be as in Lemma~\ref{lem:common}. The entries of $W_1$ and $W_2$ at $j\ne i$ are $p_j$ and $p_j+u$. Every position is full at least once, so $q\ge h\ge3$ and $m\ge2$.
+
+\begin{lemma}\label{lem:entries}
+For $x\in V\setminus\{0,u\}$ and $j\neq i$, the entry of $w_x$ at $j$ is $\full$, $u$, $x+p_j$ or $x+p_j+u$.
+\end{lemma}
+\begin{proof}
+As before, $w_x$ covers the targets with $N_i=\{0,x\}$, $N_j=d^\perp$ and $x\cdot d=p_j\cdot d=(p_j+u)\cdot d=1$, and such $d$ exist since $x\ne u$. So its entry at $j$ is $\full$ or an even sum of $x$, $p_j$ and $p_j+u$.
+\end{proof}
+
+Fix two different positions $j,l\ne i$. We write a word as the pair of its entries at $j$ and $l$. For instance, $W_1=(p_j,p_l)$. At most one of the two entries of $w_x$ is $\full$, and both can be normals if $w_x$ is full at another position. For a plane (two-dimensional subspace) $P\le V$ and nonzero $d,d'$, let $T(P;d,d')$ be the test with $N_i=P$, $N_j=d^\perp$ and $N_l=d'^\perp$. Its codimensions are $m-2$, $1$ and $1$. A pair of entries \emph{fails at $j$} if its entry at $j$ is a normal that is not orthogonal to $d$, and similarly for $l$ and $d'$. We always choose $d$ and $d'$ so that $W_1$, $W_2$ and the pairs $(x,x)$ with $x\in P\nz$, which stand for $\D$, all fail. Then one of the words $w_x$ with $x\in P\setminus\{0,u\}$ has to cover the target. We give $d$ and $d'$ by their products with linearly independent vectors.
+
+\begin{lemma}\label{lem:distinct}
+$p_j\ne p_l$.
+\end{lemma}
+\begin{proof}
+Suppose $p_j=p_l=p$. Let $P=\gen{u,p}$, $(u,p)\cdot d=(1,0)$ and $(u,p)\cdot d'=(1,1)$. Then $W_1$ fails at $l$ and $W_2$ at $j$, and $u$, $p$, $p+u$ fail at $j$, $l$, $j$. By Lemma~\ref{lem:entries} the entries of $w_p$ and $w_{p+u}$ are $\full$ or $u$. Each has an entry $u$, where it fails. So nothing covers the target.
+\end{proof}
+
+For $x\in V\setminus\{0,u\}$ let $S(x)$ be the set of pairs whose entry at each $r\in\{j,l\}$ is $\full$ or $x+p_r$, excluding $(\full,\full)$ and any pair with a zero entry. The sets $S(x)$ and $S(x+u)$ are disjoint, since a pair in $S(x)$ has a normal $x+p_r$ at some $r$.
+
+\begin{lemma}\label{lem:pair}
+Let $x\in V\setminus\{0,u\}$ and $y=x+u$. Then either $w_x\in S(x)$ and $w_y\in S(y)$ \textup{(option 1)}, or $w_x\in S(y)$ and $w_y\in S(x)$ \textup{(option 2)}.
+\end{lemma}
+\begin{proof}
+It suffices to show that one of $w_x,w_y$ lies in $S(x)$ and one in $S(y)$. We use targets $T(P;d,d')$ with $P=\{0,u,x,y\}$. The statement is symmetric in $x,y$ and in $j,l$, so there are three cases: $x=p_j$ with $p_l=p_j+u$, $x=p_j$ with $p_l\notin\gen{u,p_j}$, and $x\notin\{p_j,p_j+u,p_l,p_l+u\}$, which is case 1 below. The table lists the products and the positions where $W_1,W_2,u,x,y$ fail.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lllll@{}}
+\toprule
+Case & $d$ & $d'$ & Fail at & Covers\\
+\midrule
+1. All other $x$ & $(u,x,p_j)\mapsto(1,1,1)$ & $(u,x,p_l)\mapsto(1,0,0)$ & $j,l,j,j,l$ & $S(x)$\\
+ & $(u,x,p_j)\mapsto(1,0,1)$ & $(u,x,p_l)\mapsto(1,1,0)$ & $j,l,j,l,j$ & $S(y)$\\
+2. $p_l=p_j+u$, $x=p_j$ & $(u,x)\mapsto(1,0)$ & $(u,x)\mapsto(0,1)$ & $l,j,j,l,j$ & $(\full,u)$\\
+ & $(u,x)\mapsto(0,1)$ & $(u,x)\mapsto(1,0)$ & $j,j,l,j,l$ & $(u,\full)$\\
+3. $p_l\notin\gen{u,p_j}$, $x=p_j$ & $(u,x)\mapsto(1,1)$ & $(u,x,p_l)\mapsto(1,0,0)$ & $j,l,j,j,l$ & $S(x)$\\
+ & $(u,x)\mapsto(0,1)$ & $(u,x,p_l)\mapsto(1,0,1)$ & $j,j,l,j,j$ & $S(y)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column gives the only pairs allowed by Lemma~\ref{lem:entries} that can cover the target. In case 1, for example, the first target has $u\cdot d=u\cdot d'=1$, $(y+p_j)\cdot d=1$ and $(y+p_l)\cdot d'=1$, so only $\full$ and $x+p_r$ are possible at each $r$. In case 2 we have $S(x)=\{(\full,u)\}$ and $S(y)=\{(u,\full)\}$. In case 3, $S(x)=\{(\full,x+p_l)\}$, and at $j$ the entry of $w_x$ or $w_y$ is $\full$ or $u$.
+\end{proof}
+
+\begin{lemma}\label{lem:cosets}
+The option in Lemma~\ref{lem:pair} is the same for all $x\in V\setminus\{0,u\}$.
+\end{lemma}
+\begin{proof}
+The option depends only on the coset $\{x,x+u\}$. Exchanging the names of $W_1$ and $W_2$ replaces each $p_r$ by $p_r+u$ and exchanges the options. Suppose both options occur. Then $m\ge3$. Take a coset of each kind. Their sum is a third coset, so after exchanging names if necessary there are cosets $A$, $B$ and $C=A+B$ of $\gen u$, different from each other and from $\gen u$, such that $A$ and $C$ have option 1 and $B$ has option 2. Let $x\in A$, $y\in B$ and $z=x+y\in C$. Then $x,y,u$ are independent. Let $P=\{0,x,y,z\}$ and consider the target
+\[
+T_1:\quad (x,y,u,p_j)\cdot d=(0,1,1,1),\qquad (x,y,u,p_l)\cdot d'=(1,0,1,0).
+\]
+It exists if and only if $p_j\notin\{x,\,y+u,\,z+u\}$ and $p_l\notin\{x,\,y+u,\,z\}$, because the other nonzero vectors of $\gen{x,y,u}$ have the required products. Here $W_1,W_2,x,y,z$ fail at $j,l,l,j,j$. The normals allowed by the options are $x+p_r$ for $w_x$, $y+p_r+u$ for $w_y$ and $z+p_r$ for $w_z$. The first two fail at both positions, and $z+p_l$ fails at $l$. So $w_z$ has to be full at $l$. Exchanging $j$ and $l$ gives a target
+\[
+T_2:\quad (x,y,u,p_j)\cdot d=(1,0,1,0),\qquad (x,y,u,p_l)\cdot d'=(0,1,1,1),
+\]
+which exists if and only if $p_j\notin\{x,y+u,z\}$ and $p_l\notin\{x,y+u,z+u\}$, and which forces $w_z$ to be full at $j$. As $w_z$ is full only once, it is enough to find $x,y$ for which $w_z$ has to be full at both.
+
+\emph{Case 1: $\{p_j,p_l\}\ne B$.} Since $p_j\ne p_l$, at most one of them lies in $B$. If both lie in $A$, exchange $A$ and $C$ before choosing the representatives anew. This preserves option~1 on both cosets and the relation $A+B=C$, since $C+B=A$ in the quotient. So at most one lies in $A$.
+
+Suppose $p_j\in C$. Take $z=p_j$. By option 1 the entry of $w_z$ at $j$ is $\full$, since $z+p_j=0$. Choose $x=p_l+u$ if $p_l\in A$, choose $y=p_l$ if $p_l\in B$, and choose $x\in A$ freely otherwise. The remaining vector is determined by $z=x+y$. Then $T_1$ exists, because $p_l\ne z$ if $p_l\in C$. So $w_z$ is also full at $l$, a contradiction. If $p_l\in C$, use $T_2$ in the same way.
+
+If $p_j,p_l\notin C$, choose $x\in A\setminus\{p_j,p_l\}$ and $y\in B\setminus\{p_j+u,p_l+u\}$. Then $T_1$ and $T_2$ both exist, a contradiction.
+
+\emph{Case 2: $\{p_j,p_l\}=B$.} Then $p_l=p_j+u$. Write $p=p_j$. By option 2, $w_p=(u,\full)$ and $w_{p+u}=(\full,u)$. Let $x\in A$ and use the plane $\gen{x,p}$ with
+\[
+(x,p,u)\cdot d=(1,0,1),\qquad (x,p,u)\cdot d'=(1,1,0).
+\]
+Here $W_1,W_2,x,p,x+p$ fail at $l,j,j,l,j$, and $w_p$ fails at $j$. By option 1 the possible normals of $w_{x+p}$ are $x$ at $j$ and $x+u$ at $l$, and both fail. The normal $x+p$ of $w_x$ at $j$ fails. So $w_x$ is full at $j$. The same argument with $j$ and $l$ exchanged, and $p+u$ in place of $p$, shows that $w_x$ is full at $l$, a contradiction.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:full}]
+By Lemma~\ref{lem:cosets} each pair $\{j,l\}$ has one option for all $x$. Two pairs $\{j,l\}$ and $\{j,l'\}$ have the same option. Otherwise every word $w_x$ would be full at $j$, since its normal at $j$ would have to be both $x+p_j$ and $x+p_j+u$. Then position $l$ would never be full, against Lemma~\ref{lem:common}. Disjoint pairs are linked by a pair sharing one position with each, so all pairs have the same option. For $h=3$ there is just one pair. Exchanging $W_1$ and $W_2$ if necessary, we may assume that it is option 1.
+
+Put $a_i=0$ and $a_j=p_j$ for $j\ne i$. Let $w_0=W_1$ and $w_u=W_2$. Then for every $z\in V$ and every $j$ the entry of $w_z$ at $j$ is $\full$ or $z+a_j$. Let $f(z)$ be the position where $w_z$ is full. The entry of $w_{a_j}$ at $j$ cannot be the normal $0$, so $f(a_j)=j$, and in particular the $a_j$ are distinct. So the family is the shift family of $(a,f)$.
+\end{proof}
+
+\section{Completions with few blocks}
+
+\begin{theorem}\label{thm:upper}
+For $1\le e<g/2$ let
+\[
+c_e=\max\Bigl\{0,\ \Bigl\lceil\frac{e(m+e-1)}{g-e}\Bigr\rceil-e\Bigr\},
+\qquad n_e=\binom{g-e}{e}\bigl(2^{m-c_e}-1\bigr)\quad(e\ge2),
+\]
+and let $n_1=\sum_{i=1}^{h}(2^{m-c^{(i)}}-1)$, where $c^{(1)},\dots,c^{(h)}$ are nonnegative integers that differ by at most one and add up to $m-1$. If $q\ge g-1$, $n_1$ can be replaced by $q$. Then
+\[
+C\bigl(gq,\tfrac{gq}2,m+g-1\bigr)\le 2^g(q-1)+\sum_{1\le e<g/2}\binom ge2^{g-2e}\,n_e+\delta ,
+\]
+where $\delta=\binom g{g/2}$ for even $g$ and $\delta=0$ for odd $g$.
+\end{theorem}
+\begin{proof}
+Let $1\le e<g/2$. For each choice of $e$ empty groups and $e$ full groups, fix a subspace $S\le V$ of codimension $c_e$. This is possible since $e<g-e$ gives $c_e\le m-1$. For each $x\in S\nz$ take the $2^{g-2e}$ blocks that meet each of the other $g-2e$ groups in a half with normal $x$. They have $eq+(g-2e)q/2=k$ points.
+
+Let $T$ miss exactly these $e$ groups. Let $E$ be a set of $e$ occupied groups with the largest $r_i$. By \eqref{eq:sum} and averaging, $\sum_Er_i\ge\lceil e(m+e-1)/(g-e)\rceil$. Also $\sum_Er_i\ge e$, since otherwise all $r_i$ outside $E$ would be $0$ and the total would be less than $e$. So $\sum_Er_i\ge c_e+e$. The intersection of the $N_i$ over the other occupied groups has dimension at least $m-(m+e-1)+\sum_Er_i\ge c_e+1$. So it contains a nonzero $x\in S$, and the blocks of $x$ with the groups in $E$ full cover $T$.
+
+For $e=1$ use codimension $c^{(i)}$ when the $i$th occupied group is full. Since $\sum r_i=m$, some $r_i\ge c^{(i)}+1$. Making that group full leaves an intersection of dimension at least $r_i>c^{(i)}$, and the argument goes through. If $q\ge g-1$, Theorem~\ref{thm:shift} gives $q$ words instead.
+
+It remains to cover targets that meet at most $g/2$ groups. For even $g$ add the $\binom g{g/2}$ unions of $g/2$ groups. For odd $g$ such a target meets at most $e=(g-1)/2$ groups. It is covered by any block of layer $e$ in which these groups are full, and every choice of full groups occurs there, since all codimensions chosen above are at most $m-1$. If $g=3$ and the shift rule is used, every group occurs as a full group because $f(a_j)=j$.
+\end{proof}
+
+For $g=4$ the shift rule needs fewer words up to $q=32$ ($32$ against $n_1=37$), and the second choice needs fewer from $q=64$ on ($61$ against $64$).
+
+\begin{corollary}\label{cor:upper}
+For fixed $g$, the number of blocks added to $\D$ in Theorem~\ref{thm:upper} is $O_g(q^{1-1/(g-1)})$.
+\end{corollary}
+\begin{proof}
+Layer $e$ costs $O_g(2^{m-c_e})=O_g(q^{1-e/(g-e)})$, and $e/(g-e)$ is smallest for $e=1$.
+\end{proof}
+
+This proves the upper bounds in Theorem~\ref{thm:main} and for $\Aff$ in Theorem~\ref{thm:growth}, because all added blocks meet each group in an affine subspace or not at all.
+
+\section{How much a completion must cost}\label{sec:cost}
+
+\subsection*{Random targets}
+Fix one empty group and number the others $1,\dots,h$. Write $m=r_1+\dots+r_h$ with $r_i$ that differ by at most one. Choose the rows of an $m\times m$ matrix $M$ over $\F$ independently and uniformly, and split them into $h$ parts of sizes $r_1,\dots,r_h$. Choose $b_1,\dots,b_h\in V$ uniformly and independently. In group $i$ take the list of $b_i$ and all $b_i+w$ with $w$ a row in part $i$. All listed points are then independent and uniform in their groups. Let $I$ be the event that $M$ is invertible. Then
+\[
+\Pr(I)=\prod_{s=1}^m(1-2^{-s})\ge\tfrac12\Bigl(1-\sum_{s=2}^m2^{-s}\Bigr)\ge\tfrac14 .
+\]
+If $I$ occurs, the lists form a target $T$ with $m+h=t$ distinct points, and a vector in all its normal spaces is orthogonal to all rows of $M$, so it is $0$. Then $\D$ does not cover $T$, and an added block must. If each added block contains all listed points with probability at most $\pi$, then it contains them with probability at most $4\pi$ given $I$, so there are at least $1/(4\pi)$ added blocks.
+
+\subsection*{Affine pieces}
+A block that misses one of the groups $1,\dots,h$ never contains $T$. Otherwise let its part in group $i$ be an affine subspace of codimension $d_i$. Since the block has $gq/2$ points, $\sum_{i=1}^h2^{-d_i}\le g/2=(h+1)/2$. For integers $d\ge0$ we have $d\ge2(1-2^{-d})$, so $\sum d_i\ge2h-(h+1)=h-1$. Hence
+\[
+\pi=\prod_i2^{-d_i(r_i+1)}\le2^{-(h-1)(1+\lfloor m/h\rfloor)}\le 2^{-(h-1)m/h}=q^{-(1-1/h)},
+\]
+because $1+\lfloor m/h\rfloor\ge m/h$. This proves $\Aff\ge\frac14q^{1-1/h}$.
+
+\subsection*{Arbitrary blocks, lower bound}
+Let a block contain a fraction $\beta_i$ of group $i$. Then $\sum_{i=1}^h\beta_i\le(h+1)/2$, and since $r_i+1\ge m/h$,
+\[
+\pi=\prod_i\beta_i^{r_i+1}\le\Bigl(\prod_i\beta_i\Bigr)^{m/h}\le\Bigl(\frac{h+1}{2h}\Bigr)^m=\Bigl(2-\frac2g\Bigr)^{-m}=q^{-\alpha}
+\]
+by the inequality of the arithmetic and geometric means. This proves $\Any\ge\frac14q^\alpha$.
+
+\subsection*{Arbitrary blocks, upper bound}
+Every target that $\D$ does not cover lies in a union of $h$ groups. So $\Any\le g\,C(hq,gq/2,t)$. We use the bound of Erd\H{o}s and Spencer \cite[pp.~74--75]{es}
+\[
+C(n,b,t)\le\frac{\binom nt}{\binom bt}\Bigl(1+\ln\binom bt\Bigr)\qquad(n\ge b\ge t\ge1).
+\]
+Let $q'$ be the smallest power of two with $q'\ge t^2$. Since $t\ge3$, $gq'/2$ is an integer. For large $m$ we have $q'\le q$. Replacing each point by $q/q'$ copies turns a covering with parameters $(hq',gq'/2,t)$ into one with parameters $(hq,gq/2,t)$, because a $t$-set of copies comes from at most $t$ points. So $C(hq,gq/2,t)\le C(n,b,t)$ with $n=hq'$ and $b=gq'/2$. Put $\rho=n/b=2h/g=2-2/g$. As $t/b\le2/(gt)\le\frac12$,
+\[
+\frac{\binom nt}{\binom bt}=\rho^t\prod_{s=0}^{t-1}\frac{1-s/n}{1-s/b}\le\rho^t\exp\Bigl(\sum_{s=0}^{t-1}\frac{2s}b\Bigr)\le\rho^te^{t^2/b}\le e^{2/g}\rho^{h}\rho^m=O_g(q^\alpha).
+\]
+Moreover $q'<2t^2$ gives $\ln\binom bt\le t\ln b=O_g(m\log(m+1))$. This proves the upper bound for large $m$, and a change of the constant takes care of the others.
+
+Finally, $(1+\frac1h)^h>2$ for $h\ge2$, so $\alpha=1-\log_2(1+\frac1h)<1-\frac1h$. This completes the proof of Theorem~\ref{thm:growth}. \qed
+
+\section{Computations}\label{sec:comp}
+
+\begin{table}[ht]
+\caption{Some values of the bound in Theorem~\ref{thm:upper}, with the smaller choice of $n_1$. The Sch\"onheim bound is the full recursion. A dash means that we have no table to compare with.}\label{tab:values}
+\small
+\begin{tabular}{@{}rrlrrr@{}}
+\toprule
+$g$ & $q$ & Covering & Our bound & Sch\"onheim & Smallest known to us\\
+\midrule
+4 & 4 & $C(16,8,5)$ & 118 & 82 & 115 \cite{covrep}\\
+4 & 8 & $C(32,16,6)$ & 246 & 146 & 240 \cite{covrep}\\
+4 & 16 & $C(64,32,7)$ & 502 & 274 & --\\
+4 & 32 & $C(128,64,8)$ & 1{,}014 & 530 & --\\
+4 & 64 & $C(256,128,9)$ & 1{,}990 & 1{,}042 & --\\
+5 & 8 & $C(40,20,7)$ & 724 & 304 & 618 \cite{castro}\\
+6 & 8 & $C(48,24,8)$ & 3{,}756 & 672 & 1{,}272 \cite{covrep}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The proofs above do not depend on a computer. As a check on them we did the following.
+\begin{itemize}[leftmargin=*]
+\item We generated the coverings in Table~\ref{tab:values}. For $118$, $246$, $502$, $724$ and $3{,}756$ blocks a program confirmed that every $t$-subset lies in a block. A second program did the same for $502$ and $3{,}756$ blocks. For $1{,}014$ and $1{,}990$ blocks a program checked every possible choice of the normal spaces $N_i$, which is enough by Section~\ref{sec:targets}. It is enough to take targets whose points are affinely independent in each group, because every target can be replaced by one of these with smaller or equal spaces $N_i$. For $1{,}990$ blocks they give $3{,}602{,}055{,}468$ choices.
+\item An integer program (HiGHS \cite{highs}) gives $q$ as the least number of words for $(g,q)=(3,4)$, $(4,4)$, $(5,4)$ and $(4,8)$. For $(3,8)$, which is outside the range of Theorem~\ref{thm:min}, the least number is $6$.
+\item A satisfiability solver listed all completing families with $q$ words. For $(g,q)=(4,4)$, $(5,4)$ and $(4,8)$ there are $18$, $6$ and $10{,}206$, the numbers in Theorem~\ref{thm:class}, and they are the shift families.
+\item The statements of Lemmas~\ref{lem:distinct}--\ref{lem:cosets} and every target in their proofs were checked for every choice of the vectors with $m=3,4,5$, up to linear maps.
+\end{itemize}
+
+\subsection*{Four groups of sixteen}
+The first case with $g=4$ outside the range of Theorem~\ref{thm:min} is $q=16$. Here $16$ words are still needed, but our proof uses a computer.
+
+\begin{theorem}[computer-assisted]\label{thm:sixteen}
+For $g=4$ and $q=16$ the least number of words in a completing family is $16$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:shift} gives $16$ words. Suppose there is a family with fewer. Add words until there are $15$. By Lemma~\ref{lem:common} every position is full at least three times. Let $i$ be a position that is full the least number $k$ of times. Then $k\in\{3,4,5\}$, and $k=5$ means that every position is full exactly five times.
+
+Call the other two positions $j$ and $l$, in this order. Let $A$ be the set of the $k$ pairs of entries at $j$ and $l$ of the words that are full at $i$. Let $S\subseteq V\nz$ be the set of entries at $i$ of the other $15-k$ words, so $|S|\le15-k$. Consider all tests $(P,B,C)$ at $(i,j,l)$ with
+\[
+\dim P\in\{1,2\},\qquad P\cap B\cap C=0,\qquad A\cap(B\times C)=\varnothing .
+\]
+Neither $\D$ nor the words that are full at $i$ cover such a target, so another word does. Its entry at $i$ lies in $P\cap S$, and its pair of entries at $j$ and $l$ lies in
+\[
+Q(B,C)=\bigl((B\nz)\times\{\full\}\bigr)\cup\bigl(\{\full\}\times(C\nz)\bigr).
+\]
+So $P\cap S\ne\varnothing$ for all these tests. Let $x\in S$. If only one word has entry $x$ at $i$, then its pair at $j$ and $l$ lies in $Q(B,C)$ for every test with $P\cap S=\{x\}$. Let $b(S)$ be the number of $x\in S$ for which these sets $Q(B,C)$ have no common element. For each such $x$ at least two words have entry $x$, so
+\begin{equation}\label{eq:support}
+|S|+b(S)\le15-k .
+\end{equation}
+
+A computer shows that for $k=3,4,5$ and every set $A$ of $k$ pairs no set $S$ satisfies \eqref{eq:support} and meets $P$ for all tests. It is enough to consider one $A$ from each orbit of the invertible linear maps of $V$, acting on both entries, since these maps preserve $\D$ and permute the tests. There are $252$, $7{,}043$ and $248{,}342$ orbits for $k=3,4,5$.
+\end{proof}
+
+There are $12{,}483$ triples of spaces with total codimension $4$ that $\D$ does not cover, and $4{,}720$ of them have $\dim P\in\{1,2\}$. Two separately written programs did the computation. One, by ChatGPT, runs through one set $A$ from each orbit and builds the sets $S$ step by step. The other, by Claude, adds every possible pair to one set of $k-1$ pairs from each orbit, which reaches every orbit, and tries all $2^{15}$ sets $S$. The numbers of orbits agree with Burnside's lemma. As a control, both programs accept the words that are full at one position in shift families if $16$ words are allowed, and reject them for $15$. Both programs are in the author's repository \cite{repo}. A Python version of the second accompanies the paper, together with the other checks in this section.
+
+\section{Open questions}
+
+\begin{enumerate}[leftmargin=*]
+\item How small can $C(gq,gq/2,m+g-1)-2^gq$ be? Theorem~\ref{thm:growth} says nothing about coverings that do not contain $\D$.
+\item What is the least number of words in a completing family for $q>3(g-1)$? For $g=4$ it is at most $\min(q,n_1)$. For $g=4$ the answer is $16$ for $q=16$ (Theorem~\ref{thm:sixteen}), and the first open case is $q=32$. For $g=3$ and $q=8$ it is $6$.
+\item Can the factor $m\log(m+1)$ in Theorem~\ref{thm:growth} be removed?
+\item For even $g$, when can one choose the words in Theorem~\ref{thm:upper} so that the $\binom g{g/2}$ unions of groups are not needed? For $g=4$, $q=8$ this is possible, and gives the $240$ blocks in Table~\ref{tab:values}.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The author thanks the contributors to the Covering Repository and the La Jolla Covering Repository, whose public designs and tables were the starting point of this work.
+
+\begin{thebibliography}{99}
+
+\bibitem{castro}
+A. Castro Puertas, \emph{Covering designs with half-size blocks from binary affine spaces}, preprint, Hexagon 2612.02329v1, December 15, 2026. \url{https://hexagonmath.org/2612.02329v1}.
+
+\bibitem{covrep}
+Covering Repository. \url{https://coveringrepository.com}. Consulted December 27, 2026.
+
+\bibitem{dwares}
+E. Dwares, \emph{Binary affine coverings with one extra block}, preprint, Hexagon 2612.07279v1, December 24, 2026. \url{https://hexagonmath.org/2612.07279v1}.
+
+\bibitem{es}
+P. Erd\H{o}s and J. Spencer, \emph{Probabilistic methods in combinatorics}, Academic Press, New York, 1974, pp.~74--75.
+
+\bibitem{gkp}
+D. M. Gordon, G. Kuperberg and O. Patashnik, \emph{New constructions for covering designs}, J. Combin. Des. \textbf{3} (1995), no.~4, 269--284. \url{https://doi.org/10.1002/jcd.3180030404}.
+
+\bibitem{gkps}
+D. M. Gordon, G. Kuperberg, O. Patashnik and J. H. Spencer, \emph{Asymptotically optimal covering designs}, J. Combin. Theory Ser. A \textbf{75} (1996), no.~2, 270--280. \url{https://arxiv.org/abs/math/9511224}.
+
+\bibitem{highs}
+Q. Huangfu and J. A. J. Hall, \emph{Parallelizing the dual revised simplex method}, Math. Program. Comput. \textbf{10} (2018), no.~1, 119--142. \url{https://doi.org/10.1007/s12532-017-0130-5}.
+
+\bibitem{morello}
+A. Morello, \emph{A family of covering designs with half-size blocks from products of binary cosets}, preprint, Hexagon 2612.08981v1, December 27, 2026. \url{https://hexagonmath.org/2612.08981v1}.
+
+\bibitem{repo}
+A. Morello, \emph{Covering designs from AI-assisted combinatorial search}, GitHub repository, 2026. \url{https://github.com/amorello77/covering-designs}, folder \texttt{theory/many-groups}.
+
+\bibitem{schonheim}
+J. Sch\"onheim, \emph{On coverings}, Pacific J. Math. \textbf{14} (1964), no.~4, 1405--1411. \url{https://doi.org/10.2140/pjm.1964.14.1405}.
+
+\end{thebibliography}
+
+\end{document}

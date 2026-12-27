@@ -1,0 +1,4 @@
+q=4 h=2 (g=3): families 9, distinct shift families 9, equal sets: True, sizes {4}, formula 12; full-twice positions 6, Lemma 6 failures 0
+q=4 h=3 (g=4): families 18, distinct shift families 18, equal sets: True, sizes {4}, formula 18; full-twice positions 18, Lemma 6 failures 0
+q=4 h=4 (g=5): families 6, distinct shift families 6, equal sets: True, sizes {4}, formula 6; full-twice positions 0, Lemma 6 failures 0
+q=8 h=3 (g=4): families 10206, distinct shift families 10206, equal sets: True, sizes {8}, formula 10206; full-twice positions 10080, Lemma 6 failures 0

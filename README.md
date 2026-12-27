@@ -51,6 +51,8 @@ The Covering Repository sizes are from December 24 (rounds 11 and 13) and Decemb
 
 The C(48,24,8) design has a pattern that continues to larger sizes. [A recipe for three groups](theory/three-groups/README.md) gives the formula, a proof and a program, and there is a [preprint on Hexagon](https://hexagonmath.org/2612.08981v1) ([PDF here](theory/three-groups/paper/covering-designs-three-groups.pdf)). It continues [a result by Adrián Castro Puertas](https://hexagonmath.org/abs/2612.02329v1) from December 15, 2026 to smaller t. Only AI systems have checked our proof, and we don't know whether the rest is new.
 
+For four or more groups there is a second paper, [Completing the hyperplane covering on several groups of points](theory/many-groups/README.md). It beats no published record that we know of. Only AI systems have checked its proofs, and it extends the case of five groups of eight by Castro Puertas.
+
 ## How to verify a file
 
 Download the repository and open a terminal in its root folder. With JDK 21, run either command below. Each program accepts one file or a directory and reports the number of distinct subsets covered. For a quick test, use the 446-block example.

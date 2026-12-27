@@ -1,0 +1,11 @@
+targets missed by the diagonal words 12483 used 4720 group order 20160
+orbits of 1-sets: 2
+orbits of 2-sets: 16
+k = 3: 3568 sets A tested, 0 survive with 15 words; control: 4 of 4 shift inputs survive with 16 words, 0 with 15 (0 s)
+orbits of 3-sets by Burnside's lemma: 252
+orbits of 3-sets: 252
+k = 4: 55944 sets A tested, 0 survive with 15 words; control: 4 of 4 shift inputs survive with 16 words, 0 with 15 (3 s)
+orbits of 4-sets by Burnside's lemma: 7043
+orbits of 4-sets: 7043
+k = 5: 1556503 sets A tested, 0 survive with 15 words; control: 4 of 4 shift inputs survive with 16 words, 0 with 15 (84 s)
+orbits of 5-sets by Burnside's lemma: 248342

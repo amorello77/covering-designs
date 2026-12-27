@@ -1,0 +1,5 @@
+g=3 q=4: minimum 4, proved bound 4, Optimal
+g=4 q=4: minimum 4, proved bound 4, Optimal
+g=5 q=4: minimum 4, proved bound 4, Optimal
+g=4 q=8: minimum 8, proved bound 8, Optimal
+g=3 q=8: minimum 6, proved bound 6, Optimal
