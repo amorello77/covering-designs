@@ -18,3 +18,11 @@ references:
     date-released: 2026-12-27
     url: "https://hexagonmath.org/2612.08981v1"
     notes: "Preprint, Hexagon 2612.08981v1. Not reviewed by a mathematician."
+  - type: generic
+    title: "Completing the hyperplane covering on several groups of points"
+    authors:
+      - family-names: Morello
+        given-names: Adam
+    date-released: 2026-12-27
+    url: "https://hexagonmath.org/2612.09545v1"
+    notes: "Preprint, Hexagon 2612.09545v1. Not reviewed by a mathematician."

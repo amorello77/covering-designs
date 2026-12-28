@@ -2,7 +2,7 @@
 
 > **Please read this first.** Only AI systems have checked these proofs. No mathematician has reviewed them. The case of five groups of eight was done before us ([see below](#earlier-work)), and our search for earlier versions of the rest was not exhaustive. If you find a mistake or an earlier source, please open an issue.
 
-**Paper:** *Completing the hyperplane covering on several groups of points* ([PDF](paper/covering-designs-many-groups.pdf), [LaTeX](paper/covering-designs-many-groups.tex)), December 27, 2026.
+**Preprint:** [Completing the hyperplane covering on several groups of points](https://hexagonmath.org/2612.09545v1) (Hexagon 2612.09545v1, December 27, 2026). This repository has the same paper as a [PDF](paper/covering-designs-many-groups.pdf) and as [LaTeX](paper/covering-designs-many-groups.tex).
 
 Claude, ChatGPT and Gemini found the results and checked each other's proofs. The paper says who found what. Adam Morello directed the work.
 
