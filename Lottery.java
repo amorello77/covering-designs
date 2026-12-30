@@ -5,7 +5,7 @@ import java.util.*;
 // Marks every such m-subset by its rank and counts the marks. When m = t this is an ordinary covering check.
 public class Lottery {
     int v,k,t,m;
-    long[][] choose = new long[101][16];
+    long[][] choose = new long[101][21];
     long[] found;
     int[] row;
     boolean[] inBlock;
@@ -35,10 +35,10 @@ public class Lottery {
         int[] spec=Arrays.stream(name.replace(".txt","").split("[,=]")).mapToInt(Integer::parseInt).toArray();
         if(spec.length!=5)throw new Exception(name);
         v=spec[0];k=spec[1];t=spec[2];m=spec[3];
-        if(v>100||t<1||t>m||m>15||m>v||t>k||k>v)throw new Exception(name);
+        if(v>100||t<1||t>m||m>20||m>v||t>k||k>v)throw new Exception(name);
         for(int i=0;i<=v;i++){
             choose[i][0]=1;
-            for(int j=1;j<=Math.min(i,m);j++)choose[i][j]=choose[i-1][j-1]+choose[i-1][j];
+            for(int j=1;j<=Math.min(i,m);j++)choose[i][j]=Math.addExact(choose[i-1][j-1],choose[i-1][j]);
         }
         found=new long[Math.toIntExact((choose[v][m]+63)/64)];
         var seen=new HashSet<String>();

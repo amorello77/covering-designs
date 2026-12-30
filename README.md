@@ -1,8 +1,8 @@
 # Covering designs
 
-**Adam Morello** · Computational combinatorics · December 26, 2026
+**Adam Morello** · Computational combinatorics · December 29, 2026
 
-This collection contains 369 covering designs and 503 lottery designs from several rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
+This collection contains 369 covering designs and 709 lottery designs from several rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
 
 ## What a design guarantees
 
@@ -47,6 +47,14 @@ Rounds 10 to 19 went back to covering designs. This table also shows the smalles
 
 The Covering Repository sizes are from December 24 (rounds 11 and 13) and December 26 (rounds 15 and 18), before we submitted our first design for each size. The designs published elsewhere are on [Cairn Commons](https://cairn-commons.com), and the idea behind ours started there. See [sources](SOURCES.md).
 
+Round 25 used the same idea for lottery designs with blocks of about half the points. The middle column is the size listed on the Covering Repository on December 29, 2026, before these were submitted:
+
+| Parameters | Covering Repository | Round 25 blocks | Removed |
+|---|---:|---:|---:|
+| (24, 12, 9, 11) | 750 | 476 | 274 |
+| (27, 15, 9, 10) | 780 | 549 | 231 |
+| (28, 14, 10, 12) | 2,081 | 1,480 | 601 |
+
 ## A recipe for half-size blocks
 
 The C(48,24,8) design has a pattern that continues to larger sizes. [A recipe for three groups](theory/three-groups/README.md) gives the formula, a proof and a program, and there is a [preprint on Hexagon](https://hexagonmath.org/2612.08981v1) ([PDF here](theory/three-groups/paper/covering-designs-three-groups.pdf)). It continues [a result by Adrián Castro Puertas](https://hexagonmath.org/abs/2612.02329v1) from December 15, 2026 to smaller t. Only AI systems have checked our proof, and we don't know whether the rest is new.
@@ -80,6 +88,8 @@ Adam Morello directed the experiments. Claude and ChatGPT assisted with construc
 Rounds 6 and 7 built lottery designs from nothing. ChatGPT proposed searching for designs that stay the same when the points are rotated, and Claude wrote a faster program for it. Round 9 deleted blocks from round 7 designs that turned out not to be needed.
 
 Claude and ChatGPT worked on rounds 10 to 16 together. Round 10 joined smaller designs in a new pattern, called a template. Round 11 split the points into equal groups and searched for blocks built from regular pieces of each group, called coset words. Rounds 12 and 13 extended and trimmed the round 11 designs. Rounds 14 to 16 allowed more kinds of pieces.
+
+Claude worked on rounds 23 to 25, which are all lottery designs. Rounds 23 and 24 used the symmetry search of round 7 for sizes that had no design listed. Round 25 used the pieces of rounds 14 to 16, called translate words, for lottery designs. Many round 25 designs come in pairs, because swapping every block for the points outside it turns one lottery design into another.
 
 The search programs and steps to run them are in [search](search).
 
