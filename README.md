@@ -2,7 +2,7 @@
 
 **Adam Morello** · Computational combinatorics · December 30, 2026
 
-This collection contains 369 covering designs and 720 lottery designs from several rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
+This collection contains 369 covering designs and 916 lottery designs from several rounds of AI-assisted search. For each parameter set, the [covering index](designs.csv) and the [lottery index](lottery.csv) list the smallest construction found in these runs, its source family, block count, file path and SHA-256 checksum.
 
 ## What a design guarantees
 
@@ -89,7 +89,7 @@ Rounds 6 and 7 built lottery designs from nothing. ChatGPT proposed searching fo
 
 Claude and ChatGPT worked on rounds 10 to 16 together. Round 10 joined smaller designs in a new pattern, called a template. Round 11 split the points into equal groups and searched for blocks built from regular pieces of each group, called coset words. Rounds 12 and 13 extended and trimmed the round 11 designs. Rounds 14 to 16 allowed more kinds of pieces.
 
-Claude worked on rounds 22 to 25, which are all lottery designs. Rounds 22 to 24 used the symmetry search of round 7, almost always for sizes that had no design listed. Round 25 used the pieces of rounds 14 to 16, called translate words, for lottery designs. Many round 25 designs come in pairs, because swapping every block for the points outside it turns one lottery design into another.
+Claude worked on rounds 22 to 26, which are all lottery designs. Rounds 22 to 24 used the symmetry search of round 7, almost always for sizes that had no design listed. Rounds 25 and 26 used the pieces of rounds 14 to 16, called translate words, for lottery designs. Many of these designs come in pairs, because swapping every block for the points outside it turns one lottery design into another.
 
 The search programs and steps to run them are in [search](search).
 
